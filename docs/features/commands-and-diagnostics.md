@@ -17,13 +17,13 @@ Chat commands open the settings, preview the crosshair, and report what the addo
 
 ## Where it lives
 
-- [SlashCmdList](../../CrosshairsPlus/Core.lua#L167): parses the subcommand; anything unknown opens
+- [SlashCmdList](../../CrosshairsPlus/Core.lua#L159): parses the subcommand; anything unknown opens
   settings.
 - [PLAYER_LOGIN](../../CrosshairsPlus/Core.lua#L108): database merge, startup, load message,
   warnings.
 - [ToggleDebug](../../CrosshairsPlus/Crosshair/Debug.lua#L29) and
   [RunDiagnostics](../../CrosshairsPlus/Crosshair/Debug.lua#L39).
-- [OpenSettings](../../CrosshairsPlus/Settings/Init.lua#L33).
+- [OpenSettings](../../CrosshairsPlus/Settings/Init.lua#L29).
 
 ## How to prove it
 
@@ -47,6 +47,4 @@ Automated: none.
 ## Gotchas
 
 - Any unrecognised subcommand opens settings, so a typo looks like success.
-- The `Nameplate:` line under Runtime looks up the target's nameplate without `includeForbidden`,
-  so inside an instance it can read `OFF` for a nameplate the crosshair itself would find.
 - Debug mode is saved; a run that turned it on turns it off before handing back.
