@@ -37,6 +37,8 @@ ignore:
   - CONTRIBUTING.md
   - MARKETING.md
   - CONVERT.md
+  - docs
+  - test
   - build
   - build.sh
   - deploy-local.sh

@@ -108,15 +108,11 @@ end)
 function CPlusNS:PLAYER_LOGIN()
     InitializeDatabase()
 
-    if CPlusNS.db.debugMode then
-        print("|cff00ff00CrosshairsPlus|r: PLAYER_LOGIN event fired")
-        print("|cff00ff00CrosshairsPlus|r: Database initialized")
-    end
+    CPlusNS.Debug("PLAYER_LOGIN event fired")
+    CPlusNS.Debug("Database initialized")
 
     if CrosshairsPlusFrame then
-        if CPlusNS.db.debugMode then
-            print("|cff00ff00CrosshairsPlus|r: CrosshairsPlusFrame found")
-        end
+        CPlusNS.Debug("CrosshairsPlusFrame found")
     else
         print("|cffff0000CrosshairsPlus|r: ERROR - CrosshairsPlusFrame not found!")
         return
@@ -124,9 +120,7 @@ function CPlusNS:PLAYER_LOGIN()
 
     if CPlusNS.InitializeCrosshair then
         CPlusNS.InitializeCrosshair()
-        if CPlusNS.db.debugMode then
-            print("|cff00ff00CrosshairsPlus|r: Crosshair system initialized")
-        end
+        CPlusNS.Debug("Crosshair system initialized")
     else
         print("|cffff0000CrosshairsPlus|r: ERROR - InitializeCrosshair function not found!")
         return
@@ -134,9 +128,7 @@ function CPlusNS:PLAYER_LOGIN()
 
     if CPlusNS.InitializeSettings then
         CPlusNS.InitializeSettings()
-        if CPlusNS.db.debugMode then
-            print("|cff00ff00CrosshairsPlus|r: Settings panel initialized")
-        end
+        CPlusNS.Debug("Settings panel initialized")
     else
         print("|cffff0000CrosshairsPlus|r: ERROR - InitializeSettings function not found!")
         return

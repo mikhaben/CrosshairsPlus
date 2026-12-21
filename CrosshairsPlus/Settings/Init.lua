@@ -1,9 +1,7 @@
 local _, CPlusNS = ...
 
 function CPlusNS.InitializeSettings()
-    if CPlusNS.db and CPlusNS.db.debugMode then
-        print("|cff00ff00CrosshairsPlus|r: InitializeSettings called (AceConfig)")
-    end
+    CPlusNS.Debug("InitializeSettings called (AceConfig)")
 
     local rangeAvailable = C_AddOns.GetAddOnEnableState("CrosshairsPlus_Range") > 0
 
@@ -25,9 +23,7 @@ function CPlusNS.InitializeSettings()
     LibStub("AceConfig-3.0"):RegisterOptionsTable("CrosshairsPlus", options)
     CPlusNS.optionsFrame, CPlusNS.optionsCategoryID = LibStub("AceConfigDialog-3.0"):AddToBlizOptions("CrosshairsPlus", "CrosshairsPlus")
 
-    if CPlusNS.db and CPlusNS.db.debugMode then
-        print("|cff00ff00CrosshairsPlus|r: AceConfig options registered")
-    end
+    CPlusNS.Debug("AceConfig options registered")
 end
 
 function CPlusNS.OpenSettings()

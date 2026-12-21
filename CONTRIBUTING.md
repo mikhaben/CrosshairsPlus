@@ -4,7 +4,7 @@ Thanks for your interest! Bug reports, feature requests, and pull requests are a
 
 ## Building locally
 
-No toolchain needed beyond bash and zip. Before opening a PR, run `./check.sh` (needs `brew install luacheck ast-grep`): it lints with [luacheck](https://github.com/lunarmodules/luacheck), rejects code comments, and caps a Lua file at 1000 lines.
+No toolchain needed beyond bash and zip. Before opening a PR, run `./check.sh` (needs `brew install luacheck ast-grep`): it lints with [luacheck](https://github.com/lunarmodules/luacheck), rejects code comments, caps a Lua file at 1000 lines, and checks that the arrow and circle style dropdowns and the style counts in README.md and MARKETING.md match the textures in `CrosshairsPlus/Assets/`.
 
 ```bash
 ./build.sh
@@ -26,7 +26,7 @@ cp .env.example .env   # then set WOW_ADDONS_DIR to your AddOns path
 There is no automated test suite; testing is in-game:
 
 1. `./deploy-local.sh`, then `/reload` in WoW (or restart the client).
-2. `/chp` opens the settings panel — exercise the flow your change touches.
+2. `/chp` opens the settings panel — exercise the flow your change touches. Each feature's in-game checks are in [docs/features/](docs/features/README.md).
 3. `/chp preview` shows the crosshair at screen center without needing a target — useful for visual changes.
 4. `/chp debug` toggles debug logging (events, color changes, attach/detach).
 5. `/chp test` prints a full diagnostics dump (runtime state, settings, CVars, warnings) — include relevant output in your PR if it helps demonstrate the fix.
