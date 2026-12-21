@@ -55,5 +55,5 @@ MARKETING.md match the textures.
   effect through `UpdateCrosshairVisuals`, never per frame.
 - Changing `Circle Size` resets `state.lastNameplateWidth`, otherwise the circle keeps its old size
   until the nameplate width changes.
-- `/chp preview` parents the frame to the screen; the next target change moves it back to a
-  nameplate or hides it.
+- `/chp preview` parents the frame to the screen with the saved scale, opacity and strata; the next
+  target change or settings change moves it back to a nameplate or hides it.

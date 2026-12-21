@@ -58,6 +58,7 @@ function CPlusNS.InitializeCrosshair()
     CPlusNS.Debug("Events registered")
 
     local success, err = pcall(function()
+        CPlusNS.ApplyFrameSettings()
         CPlusNS.RefreshRotationCache()
         CPlusNS.UpdateLineThickness()
         CPlusNS.UpdateLineGap()
