@@ -6,7 +6,7 @@ Features and how to prove each: [docs/features/README.md](../docs/features/READM
 
 None. The addon only runs inside the World of Warcraft client, which has no headless runner.
 `./check.sh` is the static gate (luacheck, the comment bans, the file cap, the style counts, the
-perf budgets below) and runs on every change.
+feature-doc line links, the perf budgets and range cases below) and runs on every change.
 
 ## Performance benchmark
 

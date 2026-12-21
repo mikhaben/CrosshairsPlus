@@ -22,7 +22,7 @@ and level.
   use, then writes the number only when it changes.
 - [RefreshTargetInfoText](../../CrosshairsPlus/Crosshair/TargetInfo.lua#L4): the name and level
   text, set on attach.
-- [UpdateRangePosition](../../CrosshairsPlus/Crosshair/Range.lua#L67) and
+- [UpdateRangePosition](../../CrosshairsPlus/Crosshair/Range.lua#L69) and
   [UpdateTargetInfoPosition](../../CrosshairsPlus/Crosshair/TargetInfo.lua#L51): font and anchor.
 - [InitializeSettings](../../CrosshairsPlus/Settings/Init.lua#L3): leaves the Range tab out when
   the sub-addon is disabled.
@@ -50,8 +50,9 @@ Automated: none.
   minor 31 cut to what the crosshair asks: retail only, no cache, no callbacks, one spellbook pass
   per rebuild. It always uses its own estimate and stays out of LibStub, so a LibRangeCheck-3.0 that
   another addon bundles, of any version, is neither used nor replaced.
-  `lua test/perf/range_compare.lua <tree with the library> .` compares the brackets with the
-  library for every class.
+  `lua test/perf/range_compare.lua <tree with the library> .` compares the brackets and the items
+  asked with the library for every class in sampled stub worlds; that is coverage, not proof for
+  every client state.
 - The glove rule (a mage's or shaman's range changes with the hands slot) reads the slot id from
   `C_PaperDollInfo.GetInventorySlotInfo`, else the global `GetInventorySlotInfo` that 12.1.0
   removed; with neither, the rule is skipped.

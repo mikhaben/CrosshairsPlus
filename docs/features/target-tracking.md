@@ -28,10 +28,10 @@ is none.
   never qualify.
 - [RefreshActiveUnit](../../CrosshairsPlus/Crosshair/Attach.lua#L160) and
   [AttachToNameplate](../../CrosshairsPlus/Crosshair/Attach.lua#L45): pick the unit, attach or hide.
-- [NAME_PLATE_UNIT_ADDED](../../CrosshairsPlus/Crosshair/Init.lua#L111) and
-  [NAME_PLATE_UNIT_REMOVED](../../CrosshairsPlus/Crosshair/Init.lua#L154): nameplates coming and
+- [NAME_PLATE_UNIT_ADDED](../../CrosshairsPlus/Crosshair/Init.lua#L113) and
+  [NAME_PLATE_UNIT_REMOVED](../../CrosshairsPlus/Crosshair/Init.lua#L156): nameplates coming and
   going, with the debounce.
-- [UNIT_FACTION](../../CrosshairsPlus/Crosshair/Init.lua#L97): re-runs the filters when the target
+- [UNIT_FACTION](../../CrosshairsPlus/Crosshair/Init.lua#L99): re-runs the filters when the target
   becomes attackable or stops being attackable.
 - [CheckNameplateCVars](../../CrosshairsPlus/Crosshair/UnitLogic.lua#L44): the warning text.
 

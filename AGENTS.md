@@ -13,6 +13,7 @@ hitting. It stays light enough to run every frame in combat.
   no-comments rules for Lua and frame XML (`ast-grep scan`, rules in `lint-rules/`), the
   1000-line cap per Lua file, and a style-count check: the arrow and circle dropdowns and the
   counts in README.md and MARKETING.md must match the textures in `CrosshairsPlus/Assets/`.
+  Each `[Name](../../file#Lnn)` link in `docs/features/` must point at a line containing `Name`.
   It also runs the perf budget check (`lua test/perf/bench.lua --check`: the per-frame, per-tick
   and per-event scenarios must stay within the API, widget, event and garbage ceilings in
   `test/perf/budgets.lua`) and the range failure cases (`lua test/perf/range_cases.lua`). Needs

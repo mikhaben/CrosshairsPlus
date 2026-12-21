@@ -21,6 +21,13 @@ arrows=$(find "$assets" -name 'Arrow[0-9]*.tga' | wc -l | tr -d ' ')
 circle_keys=$(sed -n 's/^ *\(Circle[0-9]*\) = "Circle [0-9]*",$/\1/p' CrosshairsPlus/Settings/CircleTab.lua)
 circles=$(find "$assets" -name 'Circle[0-9]*.tga' | wc -l | tr -d ' ')
 bad=0
+for link in $(grep -oE '\[[A-Za-z_]+\]\(\.\./\.\./[^)#]+#L[0-9]+\)' docs/features/*.md); do
+  doc=${link%%:*}; rest=${link#*:}
+  name=$(echo "$rest" | sed -E 's/^\[([^]]*)\].*/\1/')
+  file=$(echo "$rest" | sed -E 's/.*\(\.\.\/\.\.\/([^#]*)#L.*/\1/')
+  line=$(echo "$rest" | sed -E 's/.*#L([0-9]+)\)$/\1/')
+  sed -n "${line}p" "$file" 2>/dev/null | grep -q "$name" || { echo "$doc links [$name] to $file line $line, which does not mention $name. Point it at the line that defines $name."; bad=1; }
+done
 if [ "$((arrow_last + 1))" != "$arrows" ]; then
   echo "Settings/ArrowsTab.lua lists arrow0..arrow$arrow_last but $assets has $arrows Arrow*.tga. Make the loop end at $((arrows - 1))."; bad=1
 fi
