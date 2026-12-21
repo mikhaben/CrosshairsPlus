@@ -48,13 +48,13 @@ Automated: none.
 
 - Range is only an estimate in steps. `CrosshairsPlus_Range/RangeCheck.lua` is LibRangeCheck-3.0
   minor 31 cut to what the crosshair asks: retail only, no cache, no callbacks, one spellbook pass
-  per rebuild. When another addon has already loaded LibRangeCheck-3.0, the sub-addon uses that
-  instead, so the work is not done twice. `lua test/perf/range_compare.lua <tree with the library>
-  .` proves the brackets match the library for every class.
+  per rebuild. It always uses its own estimate and stays out of LibStub, so a LibRangeCheck-3.0 that
+  another addon bundles, of any version, is neither used nor replaced.
+  `lua test/perf/range_compare.lua <tree with the library> .` compares the brackets with the
+  library for every class.
 - `Range.lua` checks `C_AddOns.GetAddOnEnableState`, loads `CrosshairsPlus_Range` on first use and
   caches `CPlusNS.RC`. If the sub-addon is missing, disabled or fails to load, range display stays
   off until the next `/reload`.
-- Attaching to a nameplate writes a fresh range at once (`maxCacheAge` 0, because a shared
-  LibRangeCheck caches by unit token when the GUID is secret), so a target switch never shows the
+- Attaching to a nameplate writes a fresh range at once, so a target switch never shows the
   previous target's number. After that, range and target info colors update every
   `CONST.UPDATE_INTERVAL`, not every frame.

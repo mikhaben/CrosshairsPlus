@@ -496,4 +496,4 @@ function RangeCheck:Activate()
     return self
 end
 
-CrosshairsPlus.RC = LibStub("LibRangeCheck-3.0", true) or RangeCheck:Activate()
+CrosshairsPlus.RC = RangeCheck:Activate()

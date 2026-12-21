@@ -23,6 +23,9 @@ its own, `SPELLS_CHANGED`, and login. Needs only `lua` (`brew install lua`).
   number and its ceiling when a hot path exceeds `test/perf/budgets.lua` (API, widget and event
   counts, bytes allocated). A deliberate rise updates the budget with the measured number in the
   commit message.
+- `lua test/perf/range_cases.lua [tree]` — runs in `./check.sh`; boots the addon with range display
+  on and asserts the range failure paths, each case named in its output. Lua errors the client
+  would report are collected instead of stopping the run, and a case fails on any of them.
 - `lua test/perf/equivalence.lua <treeA> <treeB> [steps] [seeds]` — replays seeded sessions
   (targets, nameplates, rapid re-adds, combat, every settings option, preview) on two checkouts and
   diffs what the frame and its 13 regions show after every frame; exits 1 on any difference.

@@ -90,7 +90,7 @@ end
 local function loadLua(world, path, addonName, ns)
     local text = readFile(path)
     local chunk = assert(load(text, "@" .. path, "t", world.env))
-    chunk(addonName, ns)
+    require("wow").call(world, chunk, addonName, ns)
 end
 
 local function measure(world, label, fn)

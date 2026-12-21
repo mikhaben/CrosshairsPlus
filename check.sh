@@ -10,6 +10,7 @@ find . -name '*.lua' -not -path '*/Libs/*' -not -path './build/*' -exec wc -l {}
   END { exit bad }'
 command -v lua >/dev/null || { echo "lua is missing; the perf budget check needs it: brew install lua"; exit 1; }
 lua test/perf/bench.lua --check
+lua test/perf/range_cases.lua
 assets=CrosshairsPlus/Assets
 arrow_last=$(sed -n 's/^ *for i = 0, \([0-9]*\) do$/\1/p' CrosshairsPlus/Settings/ArrowsTab.lua)
 arrows=$(find "$assets" -name 'Arrow[0-9]*.tga' | wc -l | tr -d ' ')

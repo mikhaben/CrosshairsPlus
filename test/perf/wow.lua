@@ -25,6 +25,7 @@ local function newWorld()
         eventFrames = {},
         eventFrameList = {},
         delivered = 0,
+        errors = {},
         units = {},
         plates = {},
         secrets = setmetatable({}, { __mode = "k" }),
@@ -253,6 +254,12 @@ function M.trackEventFrame(world, frame)
     table.sort(list, function(a, b) return a.serial < b.serial end)
 end
 
+function M.call(world, fn, ...)
+    if not world.catchErrors then return fn(...) end
+    local ok, err = pcall(fn, ...)
+    if not ok then world.errors[#world.errors + 1] = tostring(err) end
+end
+
 function M.fire(world, event, ...)
     local list = world.eventFrameList
     local unit = ...
@@ -270,7 +277,7 @@ function M.fire(world, event, ...)
             if deliver then
                 world.delivered = world.delivered + 1
                 local script = f.scripts.OnEvent
-                if script and not world.scriptsOff then script(f, event, ...) end
+                if script and not world.scriptsOff then M.call(world, script, f, event, ...) end
             end
         end
     end
@@ -288,7 +295,7 @@ function M.runTimers(world)
                     t.due = t.due + t.interval
                     timers[#timers + 1] = t
                 end
-                if not world.scriptsOff then t.fn(t.handle) end
+                if not world.scriptsOff then M.call(world, t.fn, t.handle) end
             end
         else
             i = i + 1
@@ -304,7 +311,7 @@ function M.step(world, dt)
         local f = frames[i]
         local script = f.scripts.OnUpdate
         if script and not world.scriptsOff and isVisible(f) then
-            script(f, dt)
+            M.call(world, script, f, dt)
         end
     end
 end
