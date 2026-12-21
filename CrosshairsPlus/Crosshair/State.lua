@@ -29,10 +29,10 @@ CPlusNS.CONST = {
     ARROW_KEYS = {"ArrowTop", "ArrowRight", "ArrowBottom", "ArrowLeft"},
     LINE_KEYS  = {"TopLine", "BottomLine", "LeftLine", "RightLine"},
     ARROW_DATA = {
-        {key = "ArrowTop",    offset = 0,   rotationOffset = 180, sx = 0,  sy = 1},
-        {key = "ArrowRight",  offset = 90,  rotationOffset = 90,  sx = 1,  sy = 0},
-        {key = "ArrowBottom", offset = 180, rotationOffset = 0,   sx = 0,  sy = -1},
-        {key = "ArrowLeft",   offset = 270, rotationOffset = -90, sx = -1, sy = 0},
+        {key = "ArrowTop",    rotationOffset = 180, sx = 0,  sy = 1},
+        {key = "ArrowRight",  rotationOffset = 90,  sx = 1,  sy = 0},
+        {key = "ArrowBottom", rotationOffset = 0,   sx = 0,  sy = -1},
+        {key = "ArrowLeft",   rotationOffset = -90, sx = -1, sy = 0},
     },
 }
 
