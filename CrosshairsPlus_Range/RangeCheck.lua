@@ -55,7 +55,8 @@ local GetSpellTabInfo = _G.GetSpellTabInfo or function(index)
         return skillLineInfo.name, skillLineInfo.iconID, skillLineInfo.itemIndexOffset, skillLineInfo.numSpellBookItems
     end
 end
-local HandSlotId = GetInventorySlotInfo("HANDSSLOT")
+local GetInventorySlotInfo = C_PaperDollInfo and C_PaperDollInfo.GetInventorySlotInfo or _G.GetInventorySlotInfo
+local HandSlotId = GetInventorySlotInfo and GetInventorySlotInfo("HANDSSLOT")
 
 local function InCombatLockdownRestriction(unit)
     return InCombatLockdown() and not UnitCanAttack("player", unit)
@@ -345,7 +346,7 @@ function RangeCheck:Init(forced)
     local interactList = RangeNS.InteractLists[playerRace] or RangeNS.DefaultInteractList
     local friendSpells, harmSpells = RangeNS.FriendSpells[playerClass], RangeNS.HarmSpells[playerClass]
     local resSpells, petSpells = RangeNS.ResSpells[playerClass], RangeNS.PetSpells[playerClass]
-    self.handSlotItem = GetInventoryItemLink("player", HandSlotId)
+    self.handSlotItem = HandSlotId and GetInventoryItemLink("player", HandSlotId)
     SpellBook:Load({ friendSpells, harmSpells, resSpells, petSpells })
     self.friendRC, self.friendRCInCombat = createCheckerList(friendSpells, RangeNS.FriendItems, interactList)
     self.harmRC, self.harmRCInCombat = createCheckerList(harmSpells, RangeNS.HarmItems, interactList)
@@ -474,7 +475,7 @@ function RangeCheck:Activate()
     frame:RegisterEvent("SPELLS_CHANGED")
     frame:RegisterEvent("PLAYER_TALENT_UPDATE")
     local _, playerClass = UnitClass("player")
-    if playerClass == "MAGE" or playerClass == "SHAMAN" then
+    if HandSlotId and (playerClass == "MAGE" or playerClass == "SHAMAN") then
         frame:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
     end
     friendItemRequests = copyItemLists(RangeNS.FriendItems)

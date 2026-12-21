@@ -52,6 +52,9 @@ Automated: none.
   another addon bundles, of any version, is neither used nor replaced.
   `lua test/perf/range_compare.lua <tree with the library> .` compares the brackets with the
   library for every class.
+- The glove rule (a mage's or shaman's range changes with the hands slot) reads the slot id from
+  `C_PaperDollInfo.GetInventorySlotInfo`, else the global `GetInventorySlotInfo` that 12.1.0
+  removed; with neither, the rule is skipped.
 - `Range.lua` checks `C_AddOns.GetAddOnEnableState`, loads `CrosshairsPlus_Range` on first use and
   caches `CPlusNS.RC`. If the sub-addon is missing, disabled or fails to load, range display stays
   off until the next `/reload`.

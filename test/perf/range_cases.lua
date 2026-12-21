@@ -51,6 +51,35 @@ case("another addon's older LibRangeCheck-3.0 is neither used nor replaced", fun
     check(rangeText(world) == "25", "range text is %s, want 25", tostring(rangeText(world)))
 end)
 
+local function spellbookCalls(world)
+    local n = 0
+    for k, v in pairs(world.calls) do
+        if k:find("^C_SpellBook%.") then n = n + v end
+    end
+    return n
+end
+
+for _, slotApi in ipairs({ "namespaced", "global", "both", "none" }) do
+    case("inventory slot API " .. slotApi .. ": range shows and the glove rule follows the API", function()
+        local world = boot({ inventorySlotApi = slotApi })
+        attach(world)
+        check(#world.errors == 0, "Lua errors: %s", world.errors[1])
+        check(rangeText(world) == "25", "range text is %s, want 25", tostring(rangeText(world)))
+        local before = spellbookCalls(world)
+        world.handLink = "item:2002"
+        wow.fire(world, "UNIT_INVENTORY_CHANGED", "player")
+        scenarios.frames(world, 1)
+        check(#world.errors == 0, "Lua errors after a glove change: %s", world.errors[1])
+        local rebuilt = spellbookCalls(world) > before
+        if slotApi == "none" then
+            check(not rebuilt, "the estimate rebuilt on a glove change without a slot API")
+            check(not world.calls.GetInventoryItemLink, "GetInventoryItemLink ran without a slot id")
+        else
+            check(rebuilt, "a mage's glove change did not rebuild the estimate")
+        end
+    end)
+end
+
 if failed > 0 then
     print(failed .. " range case(s) failed")
     os.exit(1)

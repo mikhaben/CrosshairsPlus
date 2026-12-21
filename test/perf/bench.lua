@@ -14,6 +14,7 @@ while i <= #arg do
     elseif a == "--check" then opts.mode = "check"
     elseif a == "--login" then opts.mode = "login"
     elseif a == "--counts" then opts.mode = "counts"
+    elseif a == "--slot-api" then scenarios.inventorySlotApi = arg[i + 1]; i = i + 1
     else error("unknown argument " .. a) end
     i = i + 1
 end

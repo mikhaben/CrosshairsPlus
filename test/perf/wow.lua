@@ -439,8 +439,15 @@ local function installSpellAPI(world, env)
             return item
         end),
     }
-    env.GetInventorySlotInfo = api(world, "GetInventorySlotInfo", function() return 10 end)
-    env.GetInventoryItemLink = api(world, "GetInventoryItemLink", function() return "item:1001" end)
+    local slotApi = world.inventorySlotApi
+    local slotInfo = function(slot) return slot == "HANDSSLOT" and 10 or nil end
+    if slotApi == "namespaced" or slotApi == "both" then
+        env.C_PaperDollInfo = apiTable(world, "C_PaperDollInfo", { GetInventorySlotInfo = slotInfo })
+    end
+    if slotApi == "global" or slotApi == "both" then
+        env.GetInventorySlotInfo = api(world, "GetInventorySlotInfo", slotInfo)
+    end
+    env.GetInventoryItemLink = api(world, "GetInventoryItemLink", function() return world.handLink or "item:1001" end)
 end
 
 local function installFrameAPI(world, env)
@@ -683,6 +690,7 @@ end
 
 function M.new(opts)
     local world = newWorld()
+    world.inventorySlotApi = opts.inventorySlotApi or "namespaced"
     world.itemRequested = {}
     world.itemFail = {}
     world.itemEmpty = {}

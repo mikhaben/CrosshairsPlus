@@ -58,7 +58,7 @@ end
 
 local function world(class, race, seed)
     local r = rng(seed)
-    local w = wow.new({ class = class, race = race })
+    local w = wow.new({ class = class, race = race, inventorySlotApi = "both" })
     wow.applyFixture(w, fixture)
     loader.installAddOnAPI(w, ".")
     local cacheMode = r(5)

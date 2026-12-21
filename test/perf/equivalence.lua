@@ -119,6 +119,7 @@ local function mobSpec(r, i)
 end
 
 local debugMode = os.getenv("CHP_DEBUG") == "1"
+scenarios.inventorySlotApi = "both"
 
 local function run(root, seed, out)
     local r = rng(seed)
