@@ -50,6 +50,7 @@ Automated: none.
 - `Range.lua` checks `C_AddOns.GetAddOnEnableState`, loads `CrosshairsPlus_Range` on first use and
   caches `CPlusNS.RC`. If the sub-addon is missing, disabled or fails to load, range display stays
   off until the next `/reload`.
-- Attaching to a nameplate writes the range at once, so a target switch never shows the previous
+- Attaching to a nameplate writes a fresh range at once (`maxCacheAge` 0, because LibRangeCheck
+  caches by unit token when the GUID is secret), so a target switch never shows the previous
   target's number. After that, range and target info colors update every
   `CONST.UPDATE_INTERVAL`, not every frame.

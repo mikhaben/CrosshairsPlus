@@ -4,7 +4,7 @@ local state = CPlusNS.state
 local rangeAddonAvailable = nil
 local rangeDisabledRuntime = false
 
-function CPlusNS.UpdateRangeDisplay()
+function CPlusNS.UpdateRangeDisplay(maxCacheAge)
     local frame = state.frame
     if not frame then return end
 
@@ -34,7 +34,7 @@ function CPlusNS.UpdateRangeDisplay()
         end
     end
 
-    local minRange, maxRange = CPlusNS.RC:GetRange(state.activeUnit)
+    local minRange, maxRange = CPlusNS.RC:GetRange(state.activeUnit, nil, nil, maxCacheAge)
     if not state.rangeTextValid or minRange ~= state.lastMinRange or maxRange ~= state.lastMaxRange then
         state.rangeTextValid = true
         state.lastMinRange = minRange
