@@ -123,8 +123,7 @@ scenarios.inventorySlotApi = "both"
 
 local function run(root, seed, out)
     local r = rng(seed)
-    local world = scenarios.boot(root, { db = debugMode and { debugMode = true } or nil })
-    world.printLog = {}
+    local world = scenarios.boot(root, { db = debugMode and { debugMode = true } or nil, logPrints = true })
     local options = {}
     collectOptions(world.env.LibStub("AceConfigRegistry-3.0"):GetOptionsTable("CrosshairsPlus", "dialog", "AceConfigDialog-3.0"), options, "")
     local mobs = {}
@@ -135,13 +134,35 @@ local function run(root, seed, out)
         if r(4) > 1 then wow.addPlate(world, mobs[i], { forbidden = r(10) == 1 }) end
     end
     local slash = world.env.SlashCmdList.CROSSHAIRSPLUS
+    local last, repeats = nil, 0
+    local function flush()
+        if last then out[#out + 1] = repeats > 1 and (last .. "\n  x" .. repeats) or last end
+        last, repeats = nil, 0
+    end
+    local function step(dt)
+        wow.step(world, dt)
+        local s = snapshot(world)
+        if s == last then
+            repeats = repeats + 1
+        else
+            flush()
+            last, repeats = s, 1
+        end
+    end
+    local function logPrints()
+        flush()
+        for _, line in ipairs(world.printLog) do
+            out[#out + 1] = "print: " .. line:gsub("table: 0x%x+", "table"):gsub("Frame%(%w+%)", "Frame")
+        end
+        world.printLog = {}
+    end
     local function frame()
         local dts = { 1 / 144, 1 / 60, 1 / 30, 0.004 + r() * 0.05 }
         local dt = dts[r(#dts)]
-        for _ = 1, r(6) do wow.step(world, dt) end
-        out[#out + 1] = snapshot(world)
+        for _ = 1, r(6) do step(dt) end
     end
-    for step = 1, steps do
+    logPrints()
+    for i = 1, steps do
         local a = r(100)
         local label
         if a <= 45 then
@@ -164,7 +185,7 @@ local function run(root, seed, out)
             if t and t.plate then
                 label = "rapid cycle"
                 wow.removePlate(world, t)
-                wow.step(world, 0.01 + r() * 0.15)
+                step(0.01 + r() * 0.15)
                 wow.addPlate(world, t)
             else
                 label = "rapid cycle skipped"
@@ -180,7 +201,8 @@ local function run(root, seed, out)
             local t = world.units.target
             if t then
                 local c = r(4)
-                if c == 1 then t.threat = t.threat and nil or 1
+                if c == 1 then
+                    if t.threat then t.threat = nil else t.threat = 1 end
                 elseif c == 2 then t.tapDenied = not t.tapDenied
                 elseif c == 3 then t.canAttack = not t.canAttack; t.isEnemy = t.canAttack
                 else t.dead = not t.dead end
@@ -209,15 +231,13 @@ local function run(root, seed, out)
             wow.fire(world, "SPELLS_CHANGED")
         else
             label = "long frames"
-            for _ = 1, 30 do wow.step(world, 1 / 60) end
+            for _ = 1, 30 do step(1 / 60) end
         end
-        out[#out + 1] = string.format("#%d %s", step, label)
+        logPrints()
+        out[#out + 1] = string.format("#%d %s", i, label)
         frame()
-        for _, line in ipairs(world.printLog) do
-            out[#out + 1] = "print: " .. line:gsub("table: 0x%x+", "table"):gsub("Frame%(%w+%)", "Frame")
-        end
-        world.printLog = {}
     end
+    logPrints()
 end
 
 local totalDiffs = 0
@@ -238,9 +258,9 @@ for seed = 1, seeds do
     end
     local visibleLines = 0
     for i = 1, #a do
-        if not a[i]:match("^#") and a[i] ~= "hidden" then visibleLines = visibleLines + 1 end
+        if not a[i]:match("^#") and not a[i]:match("^print: ") and not a[i]:match("^hidden") then visibleLines = visibleLines + 1 end
     end
-    print(string.format("seed %d: %d trace lines, %d visible snapshots, %d differing lines", seed, #a, visibleLines, diffs))
+    print(string.format("seed %d: %d trace lines, %d visible frame states, %d differing lines", seed, #a, visibleLines, diffs))
     totalDiffs = totalDiffs + diffs
 end
 os.exit(totalDiffs == 0 and 0 or 1)

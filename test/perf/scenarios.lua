@@ -15,6 +15,7 @@ end
 function M.boot(root, opts)
     opts = opts or {}
     local world = wow.new({ class = opts.class or "MAGE", race = opts.race or "Human", inventorySlotApi = opts.inventorySlotApi or M.inventorySlotApi })
+    if opts.logPrints then world.printLog = {} end
     wow.applyFixture(world, fixture)
     wow.cacheFirstItems(world)
     local cs = fixture.classSpells[world.player.class]

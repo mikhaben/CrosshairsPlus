@@ -31,9 +31,10 @@ its own, `SPELLS_CHANGED`, and login. Needs only `lua` (`brew install lua`).
   would report are collected instead of stopping the run, and a case fails on any of them.
 - `lua test/perf/equivalence.lua <treeA> <treeB> [steps] [seeds]` — replays seeded sessions
   (targets, nameplates, rapid re-adds, combat, every settings option, preview) on two checkouts and
-  diffs what the frame and its 13 regions show after every frame; exits 1 on any difference. Both
-  inventory slot APIs exist in these worlds so a 1.6.5 checkout loads.
-  With `CHP_DEBUG=1` both run with debug mode on and the chat lines are compared too.
+  diffs what the frame and its 13 regions show after every frame (repeated frames are counted, not
+  repeated), and every chat line from login on; exits 1 on any difference. Both inventory slot APIs
+  exist in these worlds so a 1.6.5 checkout loads. With `CHP_DEBUG=1` both run with debug mode
+  on, so the debug lines are compared too.
 - `lua test/perf/range_compare.lua <tree with LibRangeCheck-3.0> <tree> [runs] [steps]` — asks
   the library and `CrosshairsPlus_Range` for the range in lockstep worlds for every class and
   the race variants, with both inventory slot APIs present, then a warrior whose items finish
