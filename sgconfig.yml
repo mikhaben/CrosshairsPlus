@@ -1,2 +1,5 @@
 ruleDirs:
   - lint-rules
+languageGlobs:
+  html:
+    - "*.xml"

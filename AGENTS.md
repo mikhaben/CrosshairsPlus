@@ -10,7 +10,8 @@ hitting. It stays light enough to run every frame in combat.
 
 - `./check.sh` — must pass before a commit. It runs `luacheck .` (config in `.luacheckrc`: a new
   WoW API the addon reads goes in `read_globals`, a global it writes goes in `globals`), the
-  no-comments rule (`ast-grep scan`, rule in `lint-rules/`) and the 1000-line cap per Lua file.
+  no-comments rules for Lua and frame XML (`ast-grep scan`, rules in `lint-rules/`) and the
+  1000-line cap per Lua file.
   Needs `brew install luacheck ast-grep`. Vendored `Libs/` are excluded.
 - `./build.sh` — versioned zip in `build/` with both addon folders.
 - `./deploy-local.sh` — build and install into the local AddOns folder (`WOW_ADDONS_DIR` in the
@@ -29,7 +30,7 @@ uses `move-folders` to put both at the zip's top level.
 | Feature | Where |
 | --- | --- |
 | Defaults, DB merge, events, slash commands | `CrosshairsPlus/Core.lua` |
-| The crosshair frame and its textures (`CrosshairsPlusFrame`) | `CrosshairsPlus/Crosshair.xml` |
+| The crosshair frame and its textures (`CrosshairsPlusFrame`); the `Core` layer stays first because every other region anchors to `$parent.Core` | `CrosshairsPlus/Crosshair.xml` |
 | Runtime state, `CONST`, library references, font and anchor helpers | `Crosshair/State.lua` |
 | Which unit to follow, whether to show, unit color, nameplate CVar warnings | `Crosshair/UnitLogic.lua` |
 | Attaching to a nameplate, color application, `RefreshActiveUnit` | `Crosshair/Attach.lua` |

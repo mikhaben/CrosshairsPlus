@@ -1,0 +1,8 @@
+id: no-xml-comments
+language: html
+severity: error
+message: "Comments are banned in frame XML too. Say it with a parentKey or frame name; the reason for a change goes in the commit message."
+rule:
+  kind: comment
+ignores:
+  - "**/Libs/**"
