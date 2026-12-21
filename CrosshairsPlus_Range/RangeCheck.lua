@@ -201,7 +201,7 @@ end
 local function findCachedItem(items)
     for i = 1, #items do
         local item = items[i]
-        if Item:CreateFromItemID(item):IsItemDataCached() and C_Item.GetItemInfo(item) then
+        if C_Item.IsItemDataCachedByID(item) and C_Item.GetItemInfo(item) then
             return item
         end
     end

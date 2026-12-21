@@ -412,6 +412,7 @@ local function installSpellAPI(world, env)
             if not range then return nil end
             return r.distance <= range
         end,
+        IsItemDataCachedByID = function(item) return world.itemCached[item] == true end,
         GetItemInfo = function(item)
             if world.itemCached[item] then return "Item" .. item end
             if world.itemRange[item] and not world.itemRequested[item] and not world.itemSilent[item] then
