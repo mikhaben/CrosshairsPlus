@@ -114,6 +114,7 @@ function CPlusNS.AttachToNameplate(nameplate)
     end
     CPlusNS.ApplyColorToTextures(r, g, b)
 
+    CPlusNS.UpdateRangeDisplay()
     CPlusNS.RefreshTargetInfoText()
 end
 
