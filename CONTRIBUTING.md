@@ -39,7 +39,7 @@ Match the surrounding code. In particular:
 - 4-space indentation, Lua, every file starts with `local _, CPlusNS = ...` (`AddonName` in place of `_` where the file uses it) and reads/writes shared state via `CPlusNS.state`, `CPlusNS.db`, `CPlusNS.CONST`.
 - Persisted settings go in `CPlusNS.defaults` (Core.lua); new settings must be added there so `MergeDefaults` handles upgrades. Runtime-only state goes in `CPlusNS.state` and is never persisted.
 - Settings widgets are built with AceConfig/AceGUI (see `Settings/*.lua`); every widget's `set` function should call `CPlusNS.UpdateCrosshairVisuals()` to refresh visuals.
-- Avoid per-frame allocations in `Crosshair/OnUpdate.lua` — cache math functions and reused variables to locals, and follow the existing change-detection pattern (e.g. `state.lastUnit*`, `state.lastRangeVal`) instead of recomputing every frame.
+- Avoid per-frame allocations in `Crosshair/OnUpdate.lua` — cache math functions and reused variables to locals, and follow the existing change-detection pattern (e.g. `state.lastUnit*`, `state.lastMinRange` and `state.lastMaxRange`) instead of recomputing every frame.
 - Use `CPlusNS.Debug(msg)` / `CPlusNS.Debugf(fmt, ...)` for debug output, gated by `CPlusNS.db.debugMode` — don't add raw `print()` calls.
 
 ## Pull requests
