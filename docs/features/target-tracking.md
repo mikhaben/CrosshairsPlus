@@ -26,12 +26,12 @@ is none.
   `softenemy`.
 - [ShouldShowCrosshair](../../CrosshairsPlus/Crosshair/UnitLogic.lua#L7): the filters; dead units
   never qualify.
-- [RefreshActiveUnit](../../CrosshairsPlus/Crosshair/Attach.lua#L145) and
+- [RefreshActiveUnit](../../CrosshairsPlus/Crosshair/Attach.lua#L160) and
   [AttachToNameplate](../../CrosshairsPlus/Crosshair/Attach.lua#L45): pick the unit, attach or hide.
-- [NAME_PLATE_UNIT_ADDED](../../CrosshairsPlus/Crosshair/Init.lua#L113) and
-  [NAME_PLATE_UNIT_REMOVED](../../CrosshairsPlus/Crosshair/Init.lua#L156): nameplates coming and
+- [NAME_PLATE_UNIT_ADDED](../../CrosshairsPlus/Crosshair/Init.lua#L111) and
+  [NAME_PLATE_UNIT_REMOVED](../../CrosshairsPlus/Crosshair/Init.lua#L154): nameplates coming and
   going, with the debounce.
-- [UNIT_FACTION](../../CrosshairsPlus/Crosshair/Init.lua#L99): re-runs the filters when the target
+- [UNIT_FACTION](../../CrosshairsPlus/Crosshair/Init.lua#L97): re-runs the filters when the target
   becomes attackable or stops being attackable.
 - [CheckNameplateCVars](../../CrosshairsPlus/Crosshair/UnitLogic.lua#L44): the warning text.
 
@@ -72,5 +72,8 @@ Automated: none.
   `includeForbidden` (the second argument `true`) so instance nameplates are found.
 - In melee range nameplates are removed and re-added rapidly. An add that follows a removal within
   `RAPID_THRESHOLD` is debounced; otherwise the crosshair attaches at once.
+- `NAME_PLATE_UNIT_ADDED` and `NAME_PLATE_UNIT_REMOVED` are registered only while there is an
+  active unit (`RefreshActiveUnit` switches them), and `UNIT_FACTION` only for `target`, so
+  nameplates and faction changes in a big pull reach the addon only when they can matter.
 - Without a nameplate there is no crosshair: a target whose nameplate is off-screen or disabled in
   WoW's options shows nothing, which is not a bug in the addon.
