@@ -53,6 +53,7 @@ function CPlusNS.InitializeCrosshair()
     CPlusNS.EventFrame:RegisterEvent("NAME_PLATE_UNIT_ADDED")
     CPlusNS.EventFrame:RegisterEvent("NAME_PLATE_UNIT_REMOVED")
     CPlusNS.EventFrame:RegisterEvent("PLAYER_SOFT_ENEMY_CHANGED")
+    CPlusNS.EventFrame:RegisterEvent("UNIT_FACTION")
 
     CPlusNS.Debug("Events registered")
 
@@ -90,6 +91,16 @@ function CPlusNS:PLAYER_SOFT_ENEMY_CHANGED()
     end
     if CPlusNS.db.debugMode then
         CPlusNS.Debug("PLAYER_SOFT_ENEMY_CHANGED -> " .. CPlusNS.DebugUnitInfo("softenemy"))
+    end
+    CPlusNS.RefreshActiveUnit()
+end
+
+function CPlusNS:UNIT_FACTION(unitToken)
+    if unitToken ~= "target" then
+        return
+    end
+    if CPlusNS.db.debugMode then
+        CPlusNS.Debug("UNIT_FACTION -> " .. CPlusNS.DebugUnitInfo("target"))
     end
     CPlusNS.RefreshActiveUnit()
 end

@@ -28,9 +28,11 @@ is none.
   never qualify.
 - [RefreshActiveUnit](../../CrosshairsPlus/Crosshair/Attach.lua#L145) and
   [AttachToNameplate](../../CrosshairsPlus/Crosshair/Attach.lua#L45): pick the unit, attach or hide.
-- [NAME_PLATE_UNIT_ADDED](../../CrosshairsPlus/Crosshair/Init.lua#L101) and
-  [NAME_PLATE_UNIT_REMOVED](../../CrosshairsPlus/Crosshair/Init.lua#L144): nameplates coming and
+- [NAME_PLATE_UNIT_ADDED](../../CrosshairsPlus/Crosshair/Init.lua#L112) and
+  [NAME_PLATE_UNIT_REMOVED](../../CrosshairsPlus/Crosshair/Init.lua#L155): nameplates coming and
   going, with the debounce.
+- [UNIT_FACTION](../../CrosshairsPlus/Crosshair/Init.lua#L98): re-runs the filters when the target
+  becomes attackable or stops being attackable.
 - [CheckNameplateCVars](../../CrosshairsPlus/Crosshair/UnitLogic.lua#L44): the warning text.
 
 ## How to prove it
@@ -47,6 +49,9 @@ Preconditions: Doctor in [TESTING.md](../../test/TESTING.md) passes; defaults (G
 - **Action targeting.** Turn on `Enable Action Targeting` and WoW's soft enemy targeting, clear the
   hard target and face a dummy: the crosshair follows the soft target. Hard-target another dummy:
   the crosshair goes to the hard target.
+- **Hostility change.** With `Show on Friendly` off, target a friendly player and start a duel with
+  them. No crosshair before the countdown ends; it appears when the duel starts and goes when it
+  ends.
 - **Melee range.** Hard-target a dummy, stand in melee range and swing the camera. The crosshair
   stays put; with `/chp debug` on, chat may show `Rapid nameplate cycle detected — debouncing
   attach`.
@@ -59,6 +64,9 @@ Automated: none.
 ## Gotchas
 
 - The hard target always wins over the soft enemy.
+- The filters run on target change and again when the target's attackability changes
+  (`UNIT_FACTION`): an NPC that turns hostile mid-quest, or a duel opponent, gains or loses the
+  crosshair without retargeting.
 - `AttachToNameplate` re-checks that the nameplate belongs to the active unit, and never parents to
   a forbidden nameplate (instances, protected frames); it hides the crosshair instead. Lookups pass
   `includeForbidden` (the second argument `true`) so instance nameplates are found.
