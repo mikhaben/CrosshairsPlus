@@ -10,8 +10,9 @@ hitting. It stays light enough to run every frame in combat.
 
 - `./check.sh` — must pass before a commit. It runs `luacheck .` (config in `.luacheckrc`: a new
   WoW API the addon reads goes in `read_globals`, a global it writes goes in `globals`), the
-  no-comments rules for Lua and frame XML (`ast-grep scan`, rules in `lint-rules/`) and the
-  1000-line cap per Lua file.
+  no-comments rules for Lua and frame XML (`ast-grep scan`, rules in `lint-rules/`), the
+  1000-line cap per Lua file, and a style-count check: the arrow and circle dropdowns and the
+  counts in README.md and MARKETING.md must match the textures in `CrosshairsPlus/Assets/`.
   Needs `brew install luacheck ast-grep`. Vendored `Libs/` are excluded.
 - `./build.sh` — versioned zip in `build/` with both addon folders.
 - `./deploy-local.sh` — build and install into the local AddOns folder (`WOW_ADDONS_DIR` in the
@@ -76,8 +77,8 @@ Globals: `_G.CrosshairsPlus` (the namespace), `CrosshairsPlusFrame` (from Crossh
 - OnUpdate only recolors. Showing and hiding the crosshair belongs to the event handlers.
 - `Crosshair/Debug.lua` loads before `UnitLogic.lua`, so it checks hostility inline instead of
   calling `UnitLogic`'s helpers.
-- A new texture follows `CONVERT.md`, goes in `CrosshairsPlus/Assets/`, and is added to the style
-  dropdown's `values` in its Settings tab; README.md and MARKETING.md state the style counts.
+- A new texture follows `CONVERT.md` and goes in `CrosshairsPlus/Assets/` as the next `ArrowN` or
+  `CircleN`; `./check.sh` names the dropdown or doc count that must change with it.
 
 ## Targeting and nameplate behavior
 
