@@ -118,9 +118,12 @@ local function mobSpec(r, i)
     return { name = "Elite" .. i, reaction = 2, classification = "elite", level = -1 }
 end
 
+local debugMode = os.getenv("CHP_DEBUG") == "1"
+
 local function run(root, seed, out)
     local r = rng(seed)
-    local world = scenarios.boot(root)
+    local world = scenarios.boot(root, { db = debugMode and { debugMode = true } or nil })
+    world.printLog = {}
     local options = {}
     collectOptions(world.env.LibStub("AceConfigRegistry-3.0"):GetOptionsTable("CrosshairsPlus", "dialog", "AceConfigDialog-3.0"), options, "")
     local mobs = {}
@@ -209,6 +212,10 @@ local function run(root, seed, out)
         end
         out[#out + 1] = string.format("#%d %s", step, label)
         frame()
+        for _, line in ipairs(world.printLog) do
+            out[#out + 1] = "print: " .. line:gsub("table: 0x%x+", "table"):gsub("Frame%(%w+%)", "Frame")
+        end
+        world.printLog = {}
     end
 end
 

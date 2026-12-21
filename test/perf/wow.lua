@@ -475,7 +475,15 @@ local function installTimerAPI(world, env)
 end
 
 local function installMisc(world, env)
-    env.print = api(world, "print", function() world.prints = world.prints + 1 end)
+    env.print = api(world, "print", function(...)
+        world.prints = world.prints + 1
+        local log = world.printLog
+        if log then
+            local parts = {}
+            for i = 1, select("#", ...) do parts[i] = tostring((select(i, ...))) end
+            log[#log + 1] = table.concat(parts, " ")
+        end
+    end)
     env.GetCVar = api(world, "GetCVar", function(name) return world.cvars[name] end)
     env.GetBuildInfo = function() return "12.1.7", "60000", "Dec 1 2026", 120107 end
     env.GetLocale = function() return "enUS" end

@@ -22,6 +22,7 @@ its own, `SPELLS_CHANGED`, and login. Needs only `lua` (`brew install lua`).
 - `lua test/perf/equivalence.lua <treeA> <treeB> [steps] [seeds]` — replays seeded sessions
   (targets, nameplates, rapid re-adds, combat, every settings option, preview) on two checkouts and
   diffs what the frame and its 13 regions show after every frame; exits 1 on any difference.
+  With `CHP_DEBUG=1` both run with debug mode on and the chat lines are compared too.
 - `lua test/perf/range_compare.lua <tree with LibRangeCheck-3.0> <tree> [runs] [steps]` — asks
   the library and `CrosshairsPlus_Range` for the range in lockstep worlds for every class and
   the race variants; exits 1 on any difference. The library left the repository at 1.6.5, so
