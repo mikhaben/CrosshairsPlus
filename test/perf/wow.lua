@@ -539,6 +539,7 @@ local function installLua(world, env)
     env.format, env.strfind, env.strmatch, env.strlower, env.strupper, env.strsub, env.strlen, env.strrep, env.gsub =
         string.format, string.find, string.match, string.lower, string.upper, string.sub, string.len, string.rep, string.gsub
     env.strtrim = function(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
+    getmetatable("").__index.trim = env.strtrim
     env.strsplit = function(sep, s)
         local out = {}
         for piece in (s .. sep):gmatch("(.-)" .. sep:gsub("%p", "%%%0")) do out[#out + 1] = piece end
