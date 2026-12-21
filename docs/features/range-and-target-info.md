@@ -6,7 +6,7 @@ and level.
 ## Sub-features
 
 - `range` shows a number (`40`), an open-ended range (`40+`) or a dash when the range is
-  unknown, from LibRangeCheck-3.0 in the LoadOnDemand `CrosshairsPlus_Range` sub-addon.
+  unknown, from the LoadOnDemand `CrosshairsPlus_Range` sub-addon.
 - `target-info` shows `Name` or `Name - Level` (`??` for a hidden level).
 - `text-style` for each line: font, size, anchor, X and Y offset, and `Use Crosshair Color`.
 
@@ -46,11 +46,15 @@ Automated: none.
 
 ## Gotchas
 
-- Range is only an estimate in steps; LibRangeCheck decides the brackets.
+- Range is only an estimate in steps. `CrosshairsPlus_Range/RangeCheck.lua` is LibRangeCheck-3.0
+  minor 31 cut to what the crosshair asks: retail only, no cache, no callbacks, one spellbook pass
+  per rebuild. When another addon has already loaded LibRangeCheck-3.0, the sub-addon uses that
+  instead, so the work is not done twice. `lua test/perf/range_compare.lua <tree with the library>
+  .` proves the brackets match the library for every class.
 - `Range.lua` checks `C_AddOns.GetAddOnEnableState`, loads `CrosshairsPlus_Range` on first use and
   caches `CPlusNS.RC`. If the sub-addon is missing, disabled or fails to load, range display stays
   off until the next `/reload`.
-- Attaching to a nameplate writes a fresh range at once (`maxCacheAge` 0, because LibRangeCheck
-  caches by unit token when the GUID is secret), so a target switch never shows the previous
-  target's number. After that, range and target info colors update every
+- Attaching to a nameplate writes a fresh range at once (`maxCacheAge` 0, because a shared
+  LibRangeCheck caches by unit token when the GUID is secret), so a target switch never shows the
+  previous target's number. After that, range and target info colors update every
   `CONST.UPDATE_INTERVAL`, not every frame.

@@ -23,9 +23,8 @@ function CPlusNS.UpdateRangeDisplay(maxCacheAge)
             return
         end
         local loaded = C_AddOns.LoadAddOn("CrosshairsPlus_Range")
-        if loaded then
-            CPlusNS.RC = LibStub("LibRangeCheck-3.0")
-            CPlusNS.Debug("LibRangeCheck-3.0 loaded on demand")
+        if loaded and CPlusNS.RC then
+            CPlusNS.Debug("Range estimate loaded on demand")
         else
             rangeAddonAvailable = false
             rangeDisabledRuntime = true

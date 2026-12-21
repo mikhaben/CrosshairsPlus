@@ -13,7 +13,7 @@ A World of Warcraft addon that displays a customizable crosshair overlay on your
 - Attaches to target's nameplate in real-time
 - 73 arrow styles with optional rotation animation
 - 6 circle crosshair styles with glow and shadow effects
-- Range display using LibRangeCheck-3.0 (LoadOnDemand sub-addon)
+- Range display from a LoadOnDemand sub-addon (the LibRangeCheck-3.0 method and data)
 - Target info display (name or name + level)
 - LibSharedMedia font integration for text elements
 - Target filtering (enemy/friendly players, hostile/friendly NPCs, critters)
@@ -30,7 +30,7 @@ A World of Warcraft addon that displays a customizable crosshair overlay on your
    - **macOS:** `World of Warcraft/_retail_/Interface/AddOns/`
 3. `/reload` in-game
 
-> **Note:** `CrosshairsPlus_Range` is an optional LoadOnDemand sub-addon that provides range display via LibRangeCheck-3.0. The main addon works without it, but the Range tab and range numbers will not be available.
+> **Note:** `CrosshairsPlus_Range` is an optional LoadOnDemand sub-addon that provides the range display. The main addon works without it, but the Range tab and range numbers will not be available.
 
 **Settings:** ESC > Options > AddOns > CrosshairsPlus, or `/chp`
 
