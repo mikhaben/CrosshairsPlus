@@ -13,7 +13,10 @@ hitting. It stays light enough to run every frame in combat.
   no-comments rules for Lua and frame XML (`ast-grep scan`, rules in `lint-rules/`), the
   1000-line cap per Lua file, and a style-count check: the arrow and circle dropdowns and the
   counts in README.md and MARKETING.md must match the textures in `CrosshairsPlus/Assets/`.
-  Needs `brew install luacheck ast-grep`. Vendored `Libs/` are excluded.
+  It also runs the perf budget check (`lua test/perf/bench.lua --check`): the per-frame, per-tick
+  and per-event scenarios must stay within the API, widget, event and garbage ceilings in
+  `test/perf/budgets.lua`. Needs `brew install luacheck ast-grep lua`. Vendored `Libs/` are
+  excluded.
 - `./build.sh` — versioned zip in `build/` with both addon folders.
 - `./deploy-local.sh` — build and install into the local AddOns folder (`WOW_ADDONS_DIR` in the
   gitignored `.env`, template `.env.example`).

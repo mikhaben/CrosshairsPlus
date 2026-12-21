@@ -201,11 +201,12 @@ local function runCheck()
                 if actual > limit + 1e-9 then
                     failed = true
                     print(string.format("%s: %s per %s is %s; the budget is %s. Remove the new work from this path, or raise the budget in test/perf/budgets.lua with the measured receipt in the commit message.",
-                        name, label, r.unit, fmt(actual), fmt(limit)))
+                        name, label, r.unit, fmt(actual, 3), fmt(limit, 3)))
                 end
             end
             over("API calls", r.api, b.api)
             over("widget calls", r.widget, b.widget)
+            over("event deliveries", r.delivered, b.events)
             over("bytes allocated", r.bytes, b.bytes)
         end
     end

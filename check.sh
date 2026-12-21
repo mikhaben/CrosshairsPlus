@@ -8,6 +8,8 @@ find . -name '*.lua' -not -path '*/Libs/*' -not -path './build/*' -exec wc -l {}
   $2 != "total" { max = ($2 in limit) ? limit[$2] : cap
     if ($1 > max) { printf "%s has %d lines; the limit is %d. Split it by responsibility.\n", $2, $1, max; bad = 1 } }
   END { exit bad }'
+command -v lua >/dev/null || { echo "lua is missing; the perf budget check needs it: brew install lua"; exit 1; }
+lua test/perf/bench.lua --check
 assets=CrosshairsPlus/Assets
 arrow_last=$(sed -n 's/^ *for i = 0, \([0-9]*\) do$/\1/p' CrosshairsPlus/Settings/ArrowsTab.lua)
 arrows=$(find "$assets" -name 'Arrow[0-9]*.tga' | wc -l | tr -d ' ')

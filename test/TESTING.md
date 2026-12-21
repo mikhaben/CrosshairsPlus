@@ -5,8 +5,8 @@ Features and how to prove each: [docs/features/README.md](../docs/features/READM
 ## Unit
 
 None. The addon only runs inside the World of Warcraft client, which has no headless runner.
-`./check.sh` is the static gate (luacheck, the comment bans, the file cap, the style counts) and
-runs on every change.
+`./check.sh` is the static gate (luacheck, the comment bans, the file cap, the style counts, the
+perf budgets below) and runs on every change.
 
 ## Performance benchmark
 
@@ -19,6 +19,10 @@ its own, `SPELLS_CHANGED`, and login. Needs only `lua` (`brew install lua`).
   and WoW API and widget calls by name. `--root <dir>` measures another checkout, `--only <name>`
   one scenario, `--reps <n>` the repetitions.
 - `lua test/perf/bench.lua --login` — load time and memory per library and file.
+- `lua test/perf/bench.lua --check` — runs in `./check.sh`; fails naming the scenario, the
+  number and its ceiling when a hot path exceeds `test/perf/budgets.lua` (API, widget and event
+  counts, bytes allocated). A deliberate rise updates the budget with the measured number in the
+  commit message.
 - `lua test/perf/equivalence.lua <treeA> <treeB> [steps] [seeds]` — replays seeded sessions
   (targets, nameplates, rapid re-adds, combat, every settings option, preview) on two checkouts and
   diffs what the frame and its 13 regions show after every frame; exits 1 on any difference.
@@ -73,4 +77,5 @@ Driver: manual, by the user in game. No test playbook covers the WoW client.
 
 ## Not covered
 
-- Every in-game behavior: no driver reaches the WoW client. `./check.sh` covers only static rules.
+- Every in-game behavior: no driver reaches the WoW client. `./check.sh` covers static rules and
+  the stub-world perf budgets.

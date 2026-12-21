@@ -4,7 +4,7 @@ Thanks for your interest! Bug reports, feature requests, and pull requests are a
 
 ## Building locally
 
-No toolchain needed beyond bash and zip. Before opening a PR, run `./check.sh` (needs `brew install luacheck ast-grep`): it lints with [luacheck](https://github.com/lunarmodules/luacheck), rejects code comments, caps a Lua file at 1000 lines, and checks that the arrow and circle style dropdowns and the style counts in README.md and MARKETING.md match the textures in `CrosshairsPlus/Assets/`.
+No toolchain needed beyond bash and zip. Before opening a PR, run `./check.sh` (needs `brew install luacheck ast-grep lua`): it lints with [luacheck](https://github.com/lunarmodules/luacheck), rejects code comments, caps a Lua file at 1000 lines, keeps the per-frame and per-event work within the budgets in `test/perf/budgets.lua`, and checks that the arrow and circle style dropdowns and the style counts in README.md and MARKETING.md match the textures in `CrosshairsPlus/Assets/`.
 
 ```bash
 ./build.sh
