@@ -25,15 +25,12 @@ local function OnUpdate(self, elapsed)
                 end
                 state.lastUnitR, state.lastUnitG, state.lastUnitB = r, g, b
                 CPlusNS.ApplyColorToTextures(r, g, b)
+                CPlusNS.UpdateTargetInfoColor()
             end
         end
 
         if CPlusNS.db.showRange then
             CPlusNS.UpdateRangeDisplay()
-        end
-
-        if CPlusNS.db.showTargetInfo and CPlusNS.db.targetInfoUseTargetColor then
-            CPlusNS.UpdateTargetInfoColor()
         end
     end
 end
