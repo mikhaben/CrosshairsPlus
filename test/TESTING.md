@@ -8,6 +8,24 @@ None. The addon only runs inside the World of Warcraft client, which has no head
 `./check.sh` is the static gate (luacheck, the comment bans, the file cap, the style counts) and
 runs on every change.
 
+## Performance benchmark
+
+`test/perf/` loads the real addon and library files, in TOC order, into counting stubs of the WoW
+API (`wow.lua`) and drives scenarios (`scenarios.lua`): rotating and static arrows at 144 fps, the
+0.3 s tick with range, nameplate churn, target switching, a settings slider drag, the range code on
+its own, `SPELLS_CHANGED`, and login. Needs only `lua` (`brew install lua`).
+
+- `lua test/perf/bench.lua` — per scenario: Lua time per frame, tick or event, bytes allocated,
+  and WoW API and widget calls by name. `--root <dir>` measures another checkout, `--only <name>`
+  one scenario, `--reps <n>` the repetitions.
+- `lua test/perf/bench.lua --login` — load time and memory per library and file.
+- `test/perf/fixture_range.lua` is the spell and item range data the stubs answer range checks
+  from, generated once from LibRangeCheck-3.0 minor 31 by `gen_fixture.lua`; it stays fixed so
+  every checkout is measured against the same world.
+
+The stubs run on Lua 5.5, not the client's 5.1: times are a proxy, the call counts are exact, and
+5.5 allocates for every concatenation longer than 40 bytes where 5.1 reuses an existing string.
+
 ## Targets
 
 ### wow-retail

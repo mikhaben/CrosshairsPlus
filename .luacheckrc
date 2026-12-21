@@ -41,3 +41,5 @@ read_globals = {
     "UnitThreatSituation",
     "UpdateAddOnMemoryUsage",
 }
+
+files["test/perf/"] = { std = "max" }
