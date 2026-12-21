@@ -114,6 +114,7 @@ function CPlusNS.AttachToNameplate(nameplate)
     end
     CPlusNS.ApplyColorToTextures(r, g, b)
 
+    CPlusNS.UpdateRangeDisplay(0)
     CPlusNS.RefreshTargetInfoText()
 end
 
@@ -132,8 +133,7 @@ function CPlusNS.HideCrosshair()
 
     if frame.RangeText then
         frame.RangeText:Hide()
-        state.lastRangeVal = nil
-        state.lastMaxRange = nil
+        state.rangeTextValid = false
     end
 
     if frame.TargetInfoText then

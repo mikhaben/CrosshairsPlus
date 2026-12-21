@@ -174,6 +174,7 @@ SlashCmdList["CROSSHAIRSPLUS"] = function(msg)
                 CrosshairsPlusFrame:SetParent(UIParent)
                 CrosshairsPlusFrame:ClearAllPoints()
                 CrosshairsPlusFrame:SetPoint("CENTER", UIParent, "CENTER")
+                CPlusNS.ApplyFrameSettings()
                 CrosshairsPlusFrame:Show()
                 print("|cff00ff00CrosshairsPlus|r: Crosshair forced to center of screen")
             end
