@@ -42,11 +42,12 @@ case("another addon's older LibRangeCheck-3.0 is neither used nor replaced", fun
     function shared:GetRange(unit)
         return 0, 28, env.UnitGUID(unit) .. "-0"
     end
+    local sharedGetRange = shared.GetRange
     attach(world, { distance = 25, secretGuid = true })
     check(#world.errors == 0, "Lua errors: %s", world.errors[1])
     local lib, minor = env.LibStub("LibRangeCheck-3.0")
     check(lib == shared and minor == 29, "the shared library changed to minor %s", tostring(minor))
-    check(lib.GetRange == shared.GetRange, "the shared library's GetRange was replaced")
+    check(lib.GetRange == sharedGetRange, "the shared library's GetRange was replaced")
     check(world.ns.RC ~= shared, "range display uses the shared library")
     check(rangeText(world) == "25", "range text is %s, want 25", tostring(rangeText(world)))
 end)
