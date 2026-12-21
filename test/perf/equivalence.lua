@@ -240,14 +240,29 @@ local function run(root, seed, out)
     logPrints()
 end
 
+local ACCEPTED_RENAMES = {
+    ["[CHP]|r LibRangeCheck-3.0 loaded on demand"] = "[CHP]|r Range estimate loaded on demand",
+}
+
+local function accepted(lineA, lineB)
+    if lineA == nil or lineB == nil then return false end
+    for from, to in pairs(ACCEPTED_RENAMES) do
+        local s, e = lineA:find(from, 1, true)
+        if s and lineA:sub(1, s - 1) .. to .. lineA:sub(e + 1) == lineB then return true end
+    end
+    return false
+end
+
 local totalDiffs = 0
 for seed = 1, seeds do
     local a, b = {}, {}
     run(rootA, seed * 7919, a)
     run(rootB, seed * 7919, b)
-    local diffs = 0
+    local diffs, renamed = 0, 0
     for i = 1, math.max(#a, #b) do
-        if a[i] ~= b[i] then
+        if a[i] ~= b[i] and accepted(a[i], b[i]) then
+            renamed = renamed + 1
+        elseif a[i] ~= b[i] then
             diffs = diffs + 1
             if diffs <= 3 then
                 local j = i
@@ -260,7 +275,7 @@ for seed = 1, seeds do
     for i = 1, #a do
         if not a[i]:match("^#") and not a[i]:match("^print: ") and not a[i]:match("^hidden") then visibleLines = visibleLines + 1 end
     end
-    print(string.format("seed %d: %d trace lines, %d visible frame states, %d differing lines", seed, #a, visibleLines, diffs))
+    print(string.format("seed %d: %d trace lines, %d visible frame states, %d differing lines, %d accepted renames", seed, #a, visibleLines, diffs, renamed))
     totalDiffs = totalDiffs + diffs
 end
 os.exit(totalDiffs == 0 and 0 or 1)

@@ -35,7 +35,8 @@ other versions, since the harness uses 5.3+ syntax and the byte budgets are meas
   diffs what the frame and its 13 regions show after every frame (repeated frames are counted, not
   repeated), and every chat line from login on; exits 1 on any difference. Both inventory slot APIs
   exist in these worlds so a 1.6.5 checkout loads. With `CHP_DEBUG=1` both run with debug mode
-  on, so the debug lines are compared too.
+  on, so the debug lines are compared too; the 1.6.5 line `LibRangeCheck-3.0 loaded on demand`
+  matches its rename `Range estimate loaded on demand` and is counted as an accepted rename.
 - `lua test/perf/range_compare.lua <tree with LibRangeCheck-3.0> <tree> [runs] [steps]` — asks
   the library and `CrosshairsPlus_Range` for the range in lockstep worlds for every class and
   the race variants, with both inventory slot APIs present, then a warrior whose items finish
