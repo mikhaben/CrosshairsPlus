@@ -198,17 +198,10 @@ local function addChecker(t, range, checker)
     t[#t + 1] = { range = range, checker = checker }
 end
 
-local cachedItemPerBucket = {}
-
 local function findCachedItem(items)
-    local item = cachedItemPerBucket[items]
-    if item then
-        return item
-    end
     for i = 1, #items do
-        item = items[i]
+        local item = items[i]
         if Item:CreateFromItemID(item):IsItemDataCached() and C_Item.GetItemInfo(item) then
-            cachedItemPerBucket[items] = item
             return item
         end
     end

@@ -405,8 +405,11 @@ local function installSpellAPI(world, env)
     env.C_Item = apiTable(world, "C_Item", {
         IsItemInRange = function(item, t)
             local r = unitRec(world, t)
-            local range = world.itemRange[item]
-            if not r or not range then return nil end
+            if not r then return nil end
+            local friend, harm = world.itemFriendRange[item], world.itemHarmRange[item]
+            local range
+            if r.canAttack then range = harm or friend else range = friend or harm end
+            if not range then return nil end
             return r.distance <= range
         end,
         GetItemInfo = function(item)
@@ -586,10 +589,12 @@ function M.applyFixture(world, fixture)
     world.spellDB = fixture.spells
     world.friendBuckets = fixture.friendBuckets
     world.harmBuckets = fixture.harmBuckets
-    for _, buckets in ipairs({ world.friendBuckets, world.harmBuckets }) do
-        for _, b in ipairs(buckets) do
+    world.itemFriendRange, world.itemHarmRange = {}, {}
+    for _, pair in ipairs({ { world.friendBuckets, world.itemFriendRange }, { world.harmBuckets, world.itemHarmRange } }) do
+        for _, b in ipairs(pair[1]) do
             for _, item in ipairs(b.items) do
                 world.itemRange[item] = world.itemRange[item] or b.range
+                pair[2][item] = pair[2][item] or b.range
             end
         end
     end

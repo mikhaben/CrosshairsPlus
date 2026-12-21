@@ -61,7 +61,7 @@ local function world(class, race, seed)
     local w = wow.new({ class = class, race = race, inventorySlotApi = "both" })
     wow.applyFixture(w, fixture)
     loader.installAddOnAPI(w, ".")
-    local cacheMode = r(5)
+    local cacheMode = r(6)
     for _, buckets in ipairs({ fixture.friendBuckets, fixture.harmBuckets }) do
         for _, b in ipairs(buckets) do
             for i, item in ipairs(b.items) do
@@ -70,6 +70,7 @@ local function world(class, race, seed)
                 if cacheMode == 3 and r(5) == 1 then w.itemFail[item] = true end
                 if cacheMode == 3 and r(9) == 1 then w.itemEmpty[item] = true end
                 if cacheMode == 5 or r(25) == 1 then w.itemSilent[item] = true end
+                if cacheMode == 6 and i == #b.items then w.itemCached[item] = true end
             end
         end
     end
@@ -105,23 +106,56 @@ local function text(minRange, maxRange)
     return tostring(minRange) .. "+"
 end
 
-local total, rawDiffs, textDiffs, samples = 0, 0, 0, {}
+local total, rawDiffs, textDiffs, checkerDiffs, samples = 0, 0, 0, 0, {}
+
+local function traceItemChecks(w)
+    local inner = w.env.C_Item.IsItemInRange
+    w.itemTrace = {}
+    w.env.C_Item.IsItemInRange = function(item, unit)
+        w.itemTrace[#w.itemTrace + 1] = item
+        return inner(item, unit)
+    end
+end
+
+local function loadBoth(A, B)
+    traceItemChecks(A)
+    traceItemChecks(B)
+    load(A, libRoot .. "/CrosshairsPlus/Libs/LibStub/LibStub.lua")
+    load(A, libRoot .. "/CrosshairsPlus_Range/Libs/LibRangeCheck-3.0/LibRangeCheck-3.0.lua")
+    load(B, estimatorRoot .. "/CrosshairsPlus/Libs/LibStub/LibStub.lua")
+    B.env.CrosshairsPlus = {}
+    local nsB = {}
+    for _, file in ipairs(loader.parseToc(estimatorRoot .. "/CrosshairsPlus_Range/CrosshairsPlus_Range.toc").files) do
+        load(B, estimatorRoot .. "/CrosshairsPlus_Range/" .. file, "CrosshairsPlus_Range", nsB)
+    end
+    local libB = B.env.CrosshairsPlus.RC
+    assert(libB and not B.env.LibStub("LibRangeCheck-3.0", true), "estimator tree must not register LibRangeCheck-3.0")
+    return A.env.LibStub("LibRangeCheck-3.0"), libB
+end
+
+local function compare(A, B, libA, libB, label)
+    A.itemTrace, B.itemTrace = {}, {}
+    local a1, a2 = libA:GetRange("target", nil, nil, 0)
+    local b1, b2 = libB:GetRange("target")
+    total = total + 1
+    local traceA, traceB = table.concat(A.itemTrace, ","), table.concat(B.itemTrace, ",")
+    local rangeDiffers = a1 ~= b1 or a2 ~= b2
+    if rangeDiffers then
+        rawDiffs = rawDiffs + 1
+        if text(a1, a2) ~= text(b1, b2) then textDiffs = textDiffs + 1 end
+    end
+    if traceA ~= traceB then checkerDiffs = checkerDiffs + 1 end
+    if (rangeDiffers or traceA ~= traceB) and #samples < 8 then
+        samples[#samples + 1] = string.format("%s: lib %s items [%s], estimator %s items [%s]", label, fmtRange(a1, a2), traceA, fmtRange(b1, b2), traceB)
+    end
+end
+
 for _, class in ipairs(CLASSES) do
     for _, race in ipairs(RACES) do
         for run = 1, runsPerSetup do
             local seed = #class * 1000 + #race * 100 + run * 7 + string.byte(class) * 13
             local A, B = world(class, race, seed), world(class, race, seed)
-            load(A, libRoot .. "/CrosshairsPlus/Libs/LibStub/LibStub.lua")
-            load(A, libRoot .. "/CrosshairsPlus_Range/Libs/LibRangeCheck-3.0/LibRangeCheck-3.0.lua")
-            local libA = A.env.LibStub("LibRangeCheck-3.0")
-            load(B, estimatorRoot .. "/CrosshairsPlus/Libs/LibStub/LibStub.lua")
-            B.env.CrosshairsPlus = {}
-            local nsB = {}
-            for _, file in ipairs(loader.parseToc(estimatorRoot .. "/CrosshairsPlus_Range/CrosshairsPlus_Range.toc").files) do
-                load(B, estimatorRoot .. "/CrosshairsPlus_Range/" .. file, "CrosshairsPlus_Range", nsB)
-            end
-            local libB = B.env.CrosshairsPlus.RC
-            assert(libB and not B.env.LibStub("LibRangeCheck-3.0", true), "estimator tree must not register LibRangeCheck-3.0")
+            local libA, libB = loadBoth(A, B)
             local r = rng(seed * 31 + 1)
             for step = 1, steps do
                 local a = r(100)
@@ -177,21 +211,39 @@ for _, class in ipairs(CLASSES) do
                     end
                 end
                 if A.units.target then
-                    local a1, a2 = libA:GetRange("target", nil, nil, 0)
-                    local b1, b2 = libB:GetRange("target", nil, nil, 0)
-                    total = total + 1
-                    if a1 ~= b1 or a2 ~= b2 then
-                        rawDiffs = rawDiffs + 1
-                        if text(a1, a2) ~= text(b1, b2) then textDiffs = textDiffs + 1 end
-                        if #samples < 8 then
-                            samples[#samples + 1] = string.format("%s %s run %d step %d after %s: lib %s, estimator %s", class, race, run, step, action, fmtRange(a1, a2), fmtRange(b1, b2))
-                        end
-                    end
+                    compare(A, B, libA, libB, string.format("%s %s run %d step %d after %s", class, race, run, step, action))
                 end
             end
         end
     end
 end
+
+local function warmUpWorld(hostileBucket20)
+    local w = wow.new({ class = "WARRIOR", race = "Human", inventorySlotApi = "both" })
+    wow.applyFixture(w, fixture)
+    loader.installAddOnAPI(w, ".")
+    wow.cacheFirstItems(w)
+    for _, b in ipairs(fixture.harmBuckets) do
+        if b.range == 20 then
+            for _, id in ipairs(b.items) do w.itemCached[id] = nil end
+        end
+    end
+    w.itemCached[hostileBucket20] = true
+    w.spellbook = {}
+    return w
+end
+
+for _, distance in ipairs({ 21, 19, 26 }) do
+    local A, B = warmUpWorld(166230), warmUpWorld(166230)
+    local libA, libB = loadBoth(A, B)
+    setUnit(A, { canAttack = true, isEnemy = true }, distance)
+    setUnit(B, { canAttack = true, isEnemy = true }, distance)
+    for _ = 1, 20 do
+        wow.step(A, 0.1)
+        wow.step(B, 0.1)
+    end
+    compare(A, B, libA, libB, string.format("warrior warm-up, only 166230 cached at 20 yd hostile, target at %d yd", distance))
+end
 for _, s in ipairs(samples) do print(s) end
-print(string.format("%d range queries across %d classes x %d races x %d runs; %d differ, %d of them in the displayed text", total, #CLASSES, #RACES, runsPerSetup, rawDiffs, textDiffs))
-os.exit(rawDiffs == 0 and 0 or 1)
+print(string.format("%d range queries across %d classes x %d races x %d runs plus the warm-up cases; %d differ, %d of them in the displayed text; %d asked different items", total, #CLASSES, #RACES, runsPerSetup, rawDiffs, textDiffs, checkerDiffs))
+os.exit((rawDiffs == 0 and checkerDiffs == 0) and 0 or 1)

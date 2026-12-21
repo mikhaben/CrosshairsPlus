@@ -36,11 +36,15 @@ its own, `SPELLS_CHANGED`, and login. Needs only `lua` (`brew install lua`).
   With `CHP_DEBUG=1` both run with debug mode on and the chat lines are compared too.
 - `lua test/perf/range_compare.lua <tree with LibRangeCheck-3.0> <tree> [runs] [steps]` — asks
   the library and `CrosshairsPlus_Range` for the range in lockstep worlds for every class and
-  the race variants, with both inventory slot APIs present; exits 1 on any difference. The library left the repository at 1.6.5, so
-  take it from that release: `git archive abe0681 | tar -x -C /tmp/chp-base`.
+  the race variants, with both inventory slot APIs present, then a warrior whose items finish
+  loading after the first build. It compares the brackets and the item ids each one asks, in
+  order, and exits 1 on any difference. This is sampled stub coverage, not a proof for every
+  client state. The library left the repository at 1.6.5, so take it from that release:
+  `git archive abe0681 | tar -x -C /tmp/chp-base`.
 - `test/perf/fixture_range.lua` is the spell and item range data the stubs answer range checks
   from, generated once from LibRangeCheck-3.0 minor 31 by `gen_fixture.lua`; it stays fixed so
-  every checkout is measured against the same world.
+  every checkout is measured against the same world. An item listed at different friendly and
+  hostile ranges (166230, 156868) answers with the range for the target's side.
 
 The stubs run on Lua 5.5, not the client's 5.1: times are a proxy, the call counts are exact, and
 5.5 allocates for every concatenation longer than 40 bytes where 5.1 reuses an existing string.

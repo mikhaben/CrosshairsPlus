@@ -10,5 +10,5 @@ return {
     target_switch = { api = 26, widget = 29.75, events = 1, bytes = 96 },
     slider_drag = { api = 26, widget = 66, events = 0, bytes = 256 },
     range_idle = { api = 0, widget = 0, events = 0, bytes = 8 },
-    spells_changed = { api = 190, widget = 3, events = 1, bytes = 16384 },
+    spells_changed = { api = 300, widget = 3, events = 1, bytes = 114688 },
 }
