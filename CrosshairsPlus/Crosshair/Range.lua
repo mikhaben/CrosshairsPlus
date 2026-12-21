@@ -35,9 +35,9 @@ function CPlusNS.UpdateRangeDisplay()
     end
 
     local minRange, maxRange = CPlusNS.RC:GetRange(state.activeUnit)
-    local rangeVal = maxRange or minRange
-    if rangeVal ~= state.lastRangeVal or (not maxRange and maxRange ~= state.lastMaxRange) then
-        state.lastRangeVal = rangeVal
+    if not state.rangeTextValid or minRange ~= state.lastMinRange or maxRange ~= state.lastMaxRange then
+        state.rangeTextValid = true
+        state.lastMinRange = minRange
         state.lastMaxRange = maxRange
         local text
         if not minRange then

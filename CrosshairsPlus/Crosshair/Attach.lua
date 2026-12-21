@@ -132,8 +132,7 @@ function CPlusNS.HideCrosshair()
 
     if frame.RangeText then
         frame.RangeText:Hide()
-        state.lastRangeVal = nil
-        state.lastMaxRange = nil
+        state.rangeTextValid = false
     end
 
     if frame.TargetInfoText then
