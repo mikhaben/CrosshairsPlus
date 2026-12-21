@@ -143,6 +143,30 @@ local function plates(withTarget)
     }
 end
 
+local function factionChurn()
+    return {
+        unit = "event",
+        setup = function(root)
+            local world = M.boot(root)
+            attachHostile(world, 25)
+            world.crowd = {}
+            for i = 1, 39 do
+                world.crowd[i] = hostile(world, 10 + i)
+                wow.addPlate(world, world.crowd[i])
+            end
+            return world
+        end,
+        body = function(world, seconds)
+            seconds = seconds or 10
+            for _ = 1, seconds do
+                for i = 1, 39 do wow.fire(world, "UNIT_FACTION", world.crowd[i].token) end
+            end
+            return seconds * 39
+        end,
+        checkBody = function(world) return M.scenarios.faction_churn.body(world, 2) end,
+    }
+end
+
 local function switching()
     return {
         unit = "switch",
@@ -234,7 +258,7 @@ end
 
 M.order = {
     "rotate_144fps", "static_144fps", "tick_range_ooc", "tick_range_combat", "tick_range_combat_friendly",
-    "plates_target", "plates_notarget", "target_switch", "slider_drag", "range_idle", "spells_changed",
+    "plates_target", "plates_notarget", "faction_churn", "target_switch", "slider_drag", "range_idle", "spells_changed",
 }
 
 M.scenarios = {
@@ -245,6 +269,7 @@ M.scenarios = {
     tick_range_combat_friendly = tick({ combat = true, friendly = true }),
     plates_target = plates(true),
     plates_notarget = plates(false),
+    faction_churn = factionChurn(),
     target_switch = switching(),
     slider_drag = slider(),
     range_idle = rangeIdle(),
@@ -259,6 +284,7 @@ M.descriptions = {
     tick_range_combat_friendly = "same, in combat, friendly NPC target",
     plates_target = "39 nameplates added and removed per second, active target present",
     plates_notarget = "same with no target",
+    faction_churn = "UNIT_FACTION for 39 nameplate units per second, active target present",
     target_switch = "target switched between 10 hostile nameplated mobs, 5 per second",
     slider_drag = "Arrows tab Distance slider dragged (option set -> UpdateCrosshairVisuals)",
     range_idle = "range sub-addon loaded, no target (crosshair hidden), 60 s at 144 fps",
