@@ -17,6 +17,7 @@ read_globals = {
     "C_NamePlate",
     "C_Spell",
     "C_SpellBook",
+    "C_AddOnProfiler",
     "C_Timer",
     "CheckInteractDistance",
     "CreateFrame",

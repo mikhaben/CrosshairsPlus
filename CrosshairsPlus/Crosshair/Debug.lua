@@ -59,6 +59,20 @@ function CPlusNS.RunDiagnostics()
     UpdateAddOnMemoryUsage()
     print("  Memory: " .. val(string.format("%.0f KB", GetAddOnMemoryUsage("CrosshairsPlus"))))
 
+    print(H .. "--- CPU (ms per tick) ---" .. E)
+    local metric = Enum.AddOnProfilerMetric
+    for _, name in ipairs({ "CrosshairsPlus", "CrosshairsPlus_Range" }) do
+        if C_AddOns.IsAddOnLoaded(name) then
+            print(string.format("  %s: avg %s  recent %s  peak %s  ticks over 1 ms %s", name,
+                val(string.format("%.3f", C_AddOnProfiler.GetAddOnMetric(name, metric.SessionAverageTime))),
+                val(string.format("%.3f", C_AddOnProfiler.GetAddOnMetric(name, metric.RecentAverageTime))),
+                val(string.format("%.3f", C_AddOnProfiler.GetAddOnMetric(name, metric.PeakTime))),
+                val(C_AddOnProfiler.GetAddOnMetric(name, metric.CountTimeOver1Ms))))
+        else
+            print("  " .. name .. ": " .. val("not loaded"))
+        end
+    end
+
     print(H .. "--- Target Filters ---" .. E)
     print("  Enemy: " .. on(db.showEnemy) .. "  Players: " .. on(db.showEnemyPlayers) .. "  NPCs: " .. on(db.showEnemyNPCs) .. "  Critters: " .. on(db.showEnemyCritters))
     print("  Friendly: " .. on(db.showFriendly) .. "  Players: " .. on(db.showFriendlyPlayers) .. "  NPCs: " .. on(db.showFriendlyNPCs) .. "  Critters: " .. on(db.showFriendlyCritters))

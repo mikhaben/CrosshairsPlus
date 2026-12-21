@@ -360,6 +360,7 @@ local function installSpellAPI(world, env)
     env.Enum = {
         SpellBookSpellBank = { Player = 0, Pet = 1 },
         SpellBookItemType = { None = 0, Spell = 1, FutureSpell = 2, PetAction = 3, Flyout = 4 },
+        AddOnProfilerMetric = { SessionAverageTime = 0, RecentAverageTime = 1, PeakTime = 4, CountTimeOver1Ms = 5 },
     }
     env.C_SpellBook = apiTable(world, "C_SpellBook", {
         GetNumSpellBookSkillLines = function() return 2 end,
@@ -523,6 +524,7 @@ local function installMisc(world, env)
     end
     env.UpdateAddOnMemoryUsage = function() end
     env.GetAddOnMemoryUsage = function() return 0 end
+    env.C_AddOnProfiler = { GetAddOnMetric = api(world, "C_AddOnProfiler.GetAddOnMetric", function(_, metric) return metric / 8 end) }
     env.SOUNDKIT = setmetatable({}, { __index = function() return 0 end })
     env.STANDARD_TEXT_FONT = "Fonts\\FRIZQT__.TTF"
     env.ACCEPT, env.CANCEL, env.OKAY, env.CLOSE, env.DEFAULT = "Accept", "Cancel", "Okay", "Close", "Default"
