@@ -118,15 +118,16 @@ local function printTable(results)
     print(string.format("root: %s   reps: %d   interpreter: %s", opts.root, opts.reps, _VERSION))
     print("Lua us = median Lua time per unit minus the stub-world overhead (scripts off), with min..max over reps.")
     print("Garbage = bytes allocated per unit with the collector stopped, minus the stub world's own. Calls are per unit.")
+    print("Events = event deliveries to addon frames per unit, from the engine into Lua.")
     print("")
-    print(string.format("%-27s %-7s %6s %18s %10s %8s %8s  %s", "scenario", "unit", "n", "Lua us (min..max)", "bytes", "api", "widget", "widget groups"))
+    print(string.format("%-27s %-7s %6s %18s %10s %8s %8s %7s  %s", "scenario", "unit", "n", "Lua us (min..max)", "bytes", "api", "widget", "events", "widget groups"))
     for _, r in ipairs(results) do
         local groups = {}
         for _, g in ipairs({ "anchor", "size", "texture", "parent", "visibility", "widgetOther" }) do
             if r.groups[g] then groups[#groups + 1] = g .. "=" .. fmt(r.groups[g]) end
         end
-        print(string.format("%-27s %-7s %6d %8s (%s..%s) %10s %8s %8s  %s", r.name, r.unit, r.units,
-            fmt(r.us), fmt(r.usLo, 1), fmt(r.usHi, 1), fmt(r.bytes, 1), fmt(r.api), fmt(r.widget), table.concat(groups, " ")))
+        print(string.format("%-27s %-7s %6d %8s (%s..%s) %10s %8s %8s %7s  %s", r.name, r.unit, r.units,
+            fmt(r.us), fmt(r.usLo, 1), fmt(r.usHi, 1), fmt(r.bytes, 1), fmt(r.api), fmt(r.widget), fmt(r.delivered), table.concat(groups, " ")))
     end
     print("")
     for _, r in ipairs(results) do
