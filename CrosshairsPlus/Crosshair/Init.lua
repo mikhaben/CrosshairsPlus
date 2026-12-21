@@ -23,7 +23,9 @@ function CPlusNS.InitializeCrosshair()
 
     local frame = state.frame
 
-    CPlusNS.Debug("Frame reference acquired: " .. tostring(frame))
+    if CPlusNS.db.debugMode then
+        CPlusNS.Debug("Frame reference acquired: " .. tostring(frame))
+    end
 
     if frame.Core then
         CPlusNS.Debug("Core texture found")

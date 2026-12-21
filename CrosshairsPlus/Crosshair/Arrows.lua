@@ -106,6 +106,6 @@ function CPlusNS.UpdateArrowStyle()
 
         CPlusNS.Debug("UpdateArrowStyle: Rotation DISABLED, set static positions")
     else
-        CPlusNS.Debug("UpdateArrowStyle: Rotation ENABLED, angle=" .. tostring(state.rotationAngle))
+        CPlusNS.Debugf("UpdateArrowStyle: Rotation ENABLED, angle=%s", state.rotationAngle)
     end
 end
