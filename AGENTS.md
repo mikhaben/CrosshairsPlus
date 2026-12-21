@@ -17,9 +17,8 @@ hitting. It stays light enough to run every frame in combat.
 - `./build.sh` — versioned zip in `build/` with both addon folders.
 - `./deploy-local.sh` — build and install into the local AddOns folder (`WOW_ADDONS_DIR` in the
   gitignored `.env`, template `.env.example`).
-- In game: `/chp` opens settings, `/chp preview` shows the crosshair at screen center without a
-  target, `/chp debug` toggles debug logging, `/chp test` prints a diagnostics dump. There is no
-  automated test suite; changes are checked in game after `/reload`.
+- In game: there is no automated test suite. [test/TESTING.md](test/TESTING.md) has the deploy,
+  `/reload`, doctor and evidence steps; each feature file has its in-game proof.
 
 ## Layout
 
@@ -28,17 +27,16 @@ Two addons ship in one zip. `CrosshairsPlus/` is the main addon; its load order 
 time. `CrosshairsPlus_Range/` is a LoadOnDemand sub-addon holding LibRangeCheck-3.0; `.pkgmeta`
 uses `move-folders` to put both at the zip's top level.
 
-| Feature | Where |
+What each feature does, where its code lives and how to prove it in game:
+[docs/features/README.md](docs/features/README.md). Read the feature's file before changing it.
+
+| Shared piece | Where |
 | --- | --- |
-| Defaults, DB merge, events, slash commands | `CrosshairsPlus/Core.lua` |
+| Defaults, DB merge, event dispatch, slash commands | `CrosshairsPlus/Core.lua` |
 | The crosshair frame and its textures (`CrosshairsPlusFrame`); the `Core` layer stays first because every other region anchors to `$parent.Core` | `CrosshairsPlus/Crosshair.xml` |
 | Runtime state, `CONST`, library references, font and anchor helpers | `Crosshair/State.lua` |
-| Which unit to follow, whether to show, unit color, nameplate CVar warnings | `Crosshair/UnitLogic.lua` |
-| Attaching to a nameplate, color application, `RefreshActiveUnit` | `Crosshair/Attach.lua` |
+| Startup, `UpdateCrosshairVisuals`, target and nameplate event handlers | `Crosshair/Init.lua` |
 | Per-frame updates | `Crosshair/OnUpdate.lua` |
-| Circle, lines, arrows, range text, target info | `Crosshair/Circle.lua`, `Lines.lua`, `Arrows.lua`, `Range.lua`, `TargetInfo.lua` |
-| Startup and target/nameplate event handlers | `Crosshair/Init.lua` |
-| Debug log and `/chp test` | `Crosshair/Debug.lua` |
 | Settings panel (AceConfig tabs) | `CrosshairsPlus/Settings/` |
 | Packaging and upload | `.github/workflows/release.yml`, `.pkgmeta` |
 | Converting new textures | `CONVERT.md` |
@@ -79,24 +77,6 @@ Globals: `_G.CrosshairsPlus` (the namespace), `CrosshairsPlusFrame` (from Crossh
   calling `UnitLogic`'s helpers.
 - A new texture follows `CONVERT.md` and goes in `CrosshairsPlus/Assets/` as the next `ArrowN` or
   `CircleN`; `./check.sh` names the dropdown or doc count that must change with it.
-
-## Targeting and nameplate behavior
-
-- The hard target always wins over the soft enemy (action targeting).
-- `AttachToNameplate` re-checks that the nameplate belongs to the active unit, and never parents to
-  a forbidden nameplate (instances, protected frames); it hides the crosshair instead. Lookups pass
-  `includeForbidden` so instance nameplates are found.
-- In melee range nameplates are removed and re-added rapidly. An add that follows a removal within
-  `RAPID_THRESHOLD` is debounced; otherwise the crosshair attaches at once.
-- After attaching, the color is applied after the frame is shown, so a target switch recolors
-  immediately.
-- Colors: a target tapped by another player is gray. A neutral mob stays reaction 4 after you
-  attack it, so threat on it switches the color to hostile red.
-- Since 12.1.x, `UnitClass` returns secret values for units whose identity is restricted, and a
-  secret value cannot be a table key; class color checks `issecretvalue` first and falls back to
-  reaction color.
-- Range: `Range.lua` checks `C_AddOns.GetAddOnEnableState`, loads `CrosshairsPlus_Range` on first
-  use and caches `CPlusNS.RC`. If the sub-addon is missing or disabled, range display turns off.
 
 ## Releasing
 

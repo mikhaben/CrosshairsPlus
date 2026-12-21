@@ -26,7 +26,7 @@ cp .env.example .env   # then set WOW_ADDONS_DIR to your AddOns path
 There is no automated test suite; testing is in-game:
 
 1. `./deploy-local.sh`, then `/reload` in WoW (or restart the client).
-2. `/chp` opens the settings panel — exercise the flow your change touches.
+2. `/chp` opens the settings panel — exercise the flow your change touches. Each feature's in-game checks are in [docs/features/](docs/features/README.md).
 3. `/chp preview` shows the crosshair at screen center without needing a target — useful for visual changes.
 4. `/chp debug` toggles debug logging (events, color changes, attach/detach).
 5. `/chp test` prints a full diagnostics dump (runtime state, settings, CVars, warnings) — include relevant output in your PR if it helps demonstrate the fix.
