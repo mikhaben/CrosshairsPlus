@@ -403,13 +403,14 @@ local function installSpellAPI(world, env)
         end,
         GetItemInfo = function(item)
             if world.itemCached[item] then return "Item" .. item end
-            if world.itemRange[item] and not world.itemRequested[item] then
+            if world.itemRange[item] and not world.itemRequested[item] and not world.itemSilent[item] then
                 world.itemRequested[item] = true
+                local fails = world.itemFail[item] == true
                 world.timers[#world.timers + 1] = {
-                    due = world.now + 0.05,
+                    due = world.now + (world.itemDelay or 0.05),
                     fn = function()
-                        world.itemCached[item] = true
-                        M.fire(world, "GET_ITEM_INFO_RECEIVED", item, true)
+                        if not fails then world.itemCached[item] = true end
+                        M.fire(world, "GET_ITEM_INFO_RECEIVED", item, not fails)
                     end,
                 }
             end
@@ -421,7 +422,7 @@ local function installSpellAPI(world, env)
         mixin["Method" .. i] = function() end
     end
     function mixin:IsItemDataCached() return world.itemCached[self.itemID] == true end
-    function mixin:IsItemEmpty() return world.itemRange[self.itemID] == nil end
+    function mixin:IsItemEmpty() return world.itemRange[self.itemID] == nil or world.itemEmpty[self.itemID] == true end
     env.Item = {
         CreateFromItemID = api(world, "Item:CreateFromItemID", function(_, id)
             local item = {}
@@ -666,6 +667,9 @@ end
 function M.new(opts)
     local world = newWorld()
     world.itemRequested = {}
+    world.itemFail = {}
+    world.itemEmpty = {}
+    world.itemSilent = {}
     local env = {}
     world.env = env
     buildClasses(world)

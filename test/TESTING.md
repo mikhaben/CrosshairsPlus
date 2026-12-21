@@ -19,6 +19,13 @@ its own, `SPELLS_CHANGED`, and login. Needs only `lua` (`brew install lua`).
   and WoW API and widget calls by name. `--root <dir>` measures another checkout, `--only <name>`
   one scenario, `--reps <n>` the repetitions.
 - `lua test/perf/bench.lua --login` — load time and memory per library and file.
+- `lua test/perf/equivalence.lua <treeA> <treeB> [steps] [seeds]` — replays seeded sessions
+  (targets, nameplates, rapid re-adds, combat, every settings option, preview) on two checkouts and
+  diffs what the frame and its 13 regions show after every frame; exits 1 on any difference.
+- `lua test/perf/range_compare.lua <tree with LibRangeCheck-3.0> <tree> [runs] [steps]` — asks
+  the library and `CrosshairsPlus_Range` for the range in lockstep worlds for every class and
+  the race variants; exits 1 on any difference. The library left the repository at 1.6.5, so
+  take it from that release: `git archive abe0681 | tar -x -C /tmp/chp-base`.
 - `test/perf/fixture_range.lua` is the spell and item range data the stubs answer range checks
   from, generated once from LibRangeCheck-3.0 minor 31 by `gen_fixture.lua`; it stays fixed so
   every checkout is measured against the same world.
