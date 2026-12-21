@@ -23,9 +23,12 @@ function CPlusNS.UpdateRangeDisplay()
             return
         end
         local loaded = C_AddOns.LoadAddOn("CrosshairsPlus_Range")
-        if loaded and CPlusNS.RC then
+        local rc = CPlusNS.RC
+        if loaded and type(rc) == "table" and type(rc.GetRange) == "function" then
             CPlusNS.Debug("Range estimate loaded on demand")
         else
+            CPlusNS.RC = nil
+            CPlusNS.Debug("CrosshairsPlus_Range did not load a range estimate; range display is off until /reload")
             rangeAddonAvailable = false
             rangeDisabledRuntime = true
             if frame.RangeText and frame.RangeText:IsShown() then frame.RangeText:Hide() end

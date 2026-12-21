@@ -56,8 +56,9 @@ Automated: none.
   `C_PaperDollInfo.GetInventorySlotInfo`, else the global `GetInventorySlotInfo` that 12.1.0
   removed; with neither, the rule is skipped.
 - `Range.lua` checks `C_AddOns.GetAddOnEnableState`, loads `CrosshairsPlus_Range` on first use and
-  caches `CPlusNS.RC`. If the sub-addon is missing, disabled or fails to load, range display stays
-  off until the next `/reload`.
+  caches `CPlusNS.RC`. If the sub-addon is missing, disabled, fails to load, or loads without a
+  callable `GetRange` (a Lua error halfway through its files), range display stays off until the
+  next `/reload`, target info keeps working, and debug mode says so once.
 - Attaching to a nameplate writes a fresh range at once, so a target switch never shows the
   previous target's number. After that, range and target info colors update every
   `CONST.UPDATE_INTERVAL`, not every frame.

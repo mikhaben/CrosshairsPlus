@@ -80,6 +80,54 @@ for _, slotApi in ipairs({ "namespaced", "global", "both", "none" }) do
     end)
 end
 
+local function treeWithBrokenRange(setsIncompleteProvider)
+    local tmp = os.tmpname()
+    os.remove(tmp)
+    assert(os.execute(string.format("mkdir -p '%s' && cp -R '%s/CrosshairsPlus' '%s/CrosshairsPlus_Range' '%s'", tmp, root, root, tmp)))
+    local path = tmp .. "/CrosshairsPlus_Range/RangeCheck.lua"
+    local f = io.open(path, "r")
+    if f then
+        local text = f:read("a")
+        f:close()
+        local inject = (setsIncompleteProvider and "CrosshairsPlus.RC = {}\n" or "") .. "error(\"injected load failure\")\n"
+        local patched, n = text:gsub("\nlocal RangeCheck = {}\n", "\n" .. inject .. "local RangeCheck = {}\n", 1)
+        assert(n == 1, "RangeCheck.lua has no 'local RangeCheck = {}' line to inject the failure before")
+        f = assert(io.open(path, "w"))
+        f:write(patched)
+        f:close()
+    end
+    return tmp
+end
+
+for _, variant in ipairs({ { "before setting the provider", false }, { "after setting an incomplete provider", true } }) do
+    case("range sub-addon throws halfway " .. variant[1] .. ": one message, no per-tick errors", function()
+        local tree = treeWithBrokenRange(variant[2])
+        local world = scenarios.boot(tree, { db = { debugMode = true } })
+        world.catchErrors = true
+        world.printLog = {}
+        local ok, err = pcall(function()
+            attach(world, { distance = 25, name = "Dummy" })
+            local loadErrors = #world.errors
+            check(loadErrors <= 1, "%d Lua errors while attaching, first: %s", loadErrors, world.errors[1])
+            local loads = world.calls["C_AddOns.LoadAddOn"]
+            scenarios.frames(world, 3)
+            check(#world.errors == loadErrors, "%d Lua errors on later ticks, first: %s", #world.errors - loadErrors, world.errors[loadErrors + 1])
+            check(world.calls["C_AddOns.LoadAddOn"] == loads, "the sub-addon load was retried")
+            check(rangeText(world) == nil, "range text shows %s", tostring(rangeText(world)))
+            check(world.ns.RC == nil, "the broken provider is still CPlusNS.RC")
+            local messages = 0
+            for _, line in ipairs(world.printLog) do
+                if line:find("range display is off", 1, true) then messages = messages + 1 end
+            end
+            check(messages == 1, "%d 'range display is off' messages, want 1", messages)
+            local info = world.frame.TargetInfoText
+            check(info:IsShown() and info:GetText() and info:GetText():find("Dummy", 1, true), "target info is not showing the target")
+        end)
+        os.execute(string.format("rm -rf '%s'", tree))
+        if not ok then error(err, 0) end
+    end)
+end
+
 if failed > 0 then
     print(failed .. " range case(s) failed")
     os.exit(1)
