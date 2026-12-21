@@ -127,7 +127,7 @@ A: Yes! Set Color Mode to "Custom" in the General settings tab and pick your own
 A: Range display uses LibRangeCheck-3.0 via the CrosshairsPlus_Range sub-addon (included in the download). It loads on demand when you enable the range feature, so there's no performance cost when disabled. Make sure both CrosshairsPlus and CrosshairsPlus_Range are in your AddOns folder.
 
 **Q: How do I customize the circle crosshair?**
-A: Open settings (ESC > Interface > AddOns > CrosshairsPlus) and go to the Circle tab. You can choose from 6 circle styles and add a glow or shadow effect. The circle automatically sizes to match the nameplate width, with an optional size offset slider.
+A: Open settings (ESC > Options > AddOns > CrosshairsPlus, or `/chp`) and go to the Circle tab. You can choose from 6 circle styles and add a glow or shadow effect. The circle automatically sizes to match the nameplate width, with an optional size offset slider.
 
 **Q: How do I change the font for range and target info?**
 A: In the Range or Target Info settings tabs, use the Font dropdown. It lists all fonts from LibSharedMedia plus a "Default" option that uses the game's built-in font. Install font packs like SharedMedia or SharedMedia_MyMedia to add more choices.

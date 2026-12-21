@@ -21,8 +21,6 @@ A World of Warcraft addon that displays a customizable crosshair overlay on your
 - Action Targeting support (soft enemy targets)
 - Frame strata control (rendering layer selection)
 - Customizable lines, scale, opacity, arrow distance and size
-- Smooth fade animations
-- Modular architecture (11 Crosshair modules, 9 Settings modules)
 
 ## Installation
 
@@ -34,7 +32,7 @@ A World of Warcraft addon that displays a customizable crosshair overlay on your
 
 > **Note:** `CrosshairsPlus_Range` is an optional LoadOnDemand sub-addon that provides range display via LibRangeCheck-3.0. The main addon works without it, but the Range tab and range numbers will not be available.
 
-**Settings:** ESC > Interface > AddOns > CrosshairsPlus
+**Settings:** ESC > Options > AddOns > CrosshairsPlus, or `/chp`
 
 ## Commands
 
