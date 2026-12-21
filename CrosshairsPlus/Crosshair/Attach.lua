@@ -114,7 +114,7 @@ function CPlusNS.AttachToNameplate(nameplate)
     end
     CPlusNS.ApplyColorToTextures(r, g, b)
 
-    CPlusNS.UpdateRangeDisplay(0)
+    CPlusNS.UpdateRangeDisplay()
     CPlusNS.RefreshTargetInfoText()
 end
 
@@ -142,11 +142,27 @@ function CPlusNS.HideCrosshair()
 
 end
 
+local nameplateEventsRegistered = false
+
+local function TrackNameplates(track)
+    if track == nameplateEventsRegistered then return end
+    nameplateEventsRegistered = track
+    local events = CPlusNS.EventFrame
+    if track then
+        events:RegisterEvent("NAME_PLATE_UNIT_ADDED")
+        events:RegisterEvent("NAME_PLATE_UNIT_REMOVED")
+    else
+        events:UnregisterEvent("NAME_PLATE_UNIT_ADDED")
+        events:UnregisterEvent("NAME_PLATE_UNIT_REMOVED")
+    end
+end
+
 function CPlusNS.RefreshActiveUnit()
     state.updateTimer = 0
 
     local prevUnit = state.activeUnit
     state.activeUnit = CPlusNS.GetActiveUnit()
+    TrackNameplates(state.activeUnit ~= nil)
 
     if CPlusNS.db.debugMode then
         if prevUnit ~= state.activeUnit then

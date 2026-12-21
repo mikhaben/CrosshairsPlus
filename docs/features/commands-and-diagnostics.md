@@ -7,7 +7,8 @@ Chat commands open the settings, preview the crosshair, and report what the addo
 - `settings`: `/chp` or `/crosshairsplus` opens the CrosshairsPlus settings category.
 - `preview`: `/chp preview` toggles the crosshair at screen center without a target.
 - `debug`: `/chp debug` toggles debug logging to chat; the setting persists.
-- `diagnostics`: `/chp test` prints runtime state, settings, nameplate options and warnings.
+- `diagnostics`: `/chp test` prints runtime state, the game's CPU profiler numbers for both addons,
+  settings, nameplate options and warnings.
 - `login`: the load message and nameplate warnings at login.
 
 ## How a user gets there
@@ -39,7 +40,10 @@ Preconditions: the addon is deployed per [TESTING.md](../../test/TESTING.md) Lau
   `PLAYER_TARGET_CHANGED -> …`. `/reload`: still enabled. `/chp debug` again: `Debug mode
   DISABLED`.
 - **Diagnostics.** `/chp test`: a `— Diagnostics` header followed by Runtime, Target Filters,
-  Visual, Lines, Arrows, Range, Target Info, Debug and Nameplate CVars sections.
+  Visual, Lines, Arrows, Range, Target Info, Debug and Nameplate CVars sections. Under
+  `--- CPU (ms per tick) ---`, `CrosshairsPlus` shows avg, recent, peak and `ticks over 1 ms`;
+  `CrosshairsPlus_Range` shows the same once a target with range display on has loaded it, else
+  `not loaded`.
 - **Proof.** The chat log and a screenshot of the preview, per TESTING.md Artifacts.
 
 Automated: none.
@@ -48,3 +52,5 @@ Automated: none.
 
 - Any unrecognised subcommand opens settings, so a typo looks like success.
 - Debug mode is saved; a run that turned it on turns it off before handing back.
+- The CPU numbers come from `C_AddOnProfiler.GetAddOnMetric` (warcraft.wiki.gg), reset on
+  `/reload`, and leave out mouse handlers such as OnClick and OnEnter.

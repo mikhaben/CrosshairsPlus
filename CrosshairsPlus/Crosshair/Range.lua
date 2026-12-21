@@ -4,7 +4,7 @@ local state = CPlusNS.state
 local rangeAddonAvailable = nil
 local rangeDisabledRuntime = false
 
-function CPlusNS.UpdateRangeDisplay(maxCacheAge)
+function CPlusNS.UpdateRangeDisplay()
     local frame = state.frame
     if not frame then return end
 
@@ -23,10 +23,12 @@ function CPlusNS.UpdateRangeDisplay(maxCacheAge)
             return
         end
         local loaded = C_AddOns.LoadAddOn("CrosshairsPlus_Range")
-        if loaded then
-            CPlusNS.RC = LibStub("LibRangeCheck-3.0")
-            CPlusNS.Debug("LibRangeCheck-3.0 loaded on demand")
+        local rc = CPlusNS.RC
+        if loaded and type(rc) == "table" and type(rc.GetRange) == "function" then
+            CPlusNS.Debug("Range estimate loaded on demand")
         else
+            CPlusNS.RC = nil
+            CPlusNS.Debug("CrosshairsPlus_Range did not load a range estimate; range display is off until /reload")
             rangeAddonAvailable = false
             rangeDisabledRuntime = true
             if frame.RangeText and frame.RangeText:IsShown() then frame.RangeText:Hide() end
@@ -34,7 +36,7 @@ function CPlusNS.UpdateRangeDisplay(maxCacheAge)
         end
     end
 
-    local minRange, maxRange = CPlusNS.RC:GetRange(state.activeUnit, nil, nil, maxCacheAge)
+    local minRange, maxRange = CPlusNS.RC:GetRange(state.activeUnit)
     if not state.rangeTextValid or minRange ~= state.lastMinRange or maxRange ~= state.lastMaxRange then
         state.rangeTextValid = true
         state.lastMinRange = minRange

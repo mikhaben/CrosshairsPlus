@@ -6,7 +6,7 @@ and level.
 ## Sub-features
 
 - `range` shows a number (`40`), an open-ended range (`40+`) or a dash when the range is
-  unknown, from LibRangeCheck-3.0 in the LoadOnDemand `CrosshairsPlus_Range` sub-addon.
+  unknown, from the LoadOnDemand `CrosshairsPlus_Range` sub-addon.
 - `target-info` shows `Name` or `Name - Level` (`??` for a hidden level).
 - `text-style` for each line: font, size, anchor, X and Y offset, and `Use Crosshair Color`.
 
@@ -22,7 +22,7 @@ and level.
   use, then writes the number only when it changes.
 - [RefreshTargetInfoText](../../CrosshairsPlus/Crosshair/TargetInfo.lua#L4): the name and level
   text, set on attach.
-- [UpdateRangePosition](../../CrosshairsPlus/Crosshair/Range.lua#L67) and
+- [UpdateRangePosition](../../CrosshairsPlus/Crosshair/Range.lua#L69) and
   [UpdateTargetInfoPosition](../../CrosshairsPlus/Crosshair/TargetInfo.lua#L51): font and anchor.
 - [InitializeSettings](../../CrosshairsPlus/Settings/Init.lua#L3): leaves the Range tab out when
   the sub-addon is disabled.
@@ -46,11 +46,20 @@ Automated: none.
 
 ## Gotchas
 
-- Range is only an estimate in steps; LibRangeCheck decides the brackets.
+- Range is only an estimate in steps. `CrosshairsPlus_Range/RangeCheck.lua` is LibRangeCheck-3.0
+  minor 31 cut to what the crosshair asks: retail only, no cache, no callbacks, one spellbook pass
+  per rebuild. It always uses its own estimate and stays out of LibStub, so a LibRangeCheck-3.0 that
+  another addon bundles, of any version, is neither used nor replaced.
+  `lua test/perf/range_compare.lua <tree with the library> .` compares the brackets and the items
+  asked with the library for every class in sampled stub worlds; that is coverage, not proof for
+  every client state.
+- The glove rule (a mage's or shaman's range changes with the hands slot) reads the slot id from
+  `C_PaperDollInfo.GetInventorySlotInfo`, else the global `GetInventorySlotInfo` that 12.1.0
+  removed; with neither, the rule is skipped.
 - `Range.lua` checks `C_AddOns.GetAddOnEnableState`, loads `CrosshairsPlus_Range` on first use and
-  caches `CPlusNS.RC`. If the sub-addon is missing, disabled or fails to load, range display stays
-  off until the next `/reload`.
-- Attaching to a nameplate writes a fresh range at once (`maxCacheAge` 0, because LibRangeCheck
-  caches by unit token when the GUID is secret), so a target switch never shows the previous
-  target's number. After that, range and target info colors update every
+  caches `CPlusNS.RC`. If the sub-addon is missing, disabled, fails to load, or loads without a
+  callable `GetRange` (a Lua error halfway through its files), range display stays off until the
+  next `/reload`, target info keeps working, and debug mode says so once.
+- Attaching to a nameplate writes a fresh range at once, so a target switch never shows the
+  previous target's number. After that, range and target info colors update every
   `CONST.UPDATE_INTERVAL`, not every frame.

@@ -29,7 +29,7 @@ CrosshairsPlus displays a customizable visual crosshair on your current target's
 
 - **73 Arrow Styles** - Huge collection of arrow textures to match your UI
 - **6 Circle Styles** - Choose from 6 circle crosshair designs with optional glow or shadow effects
-- **Range Display** - See the distance to your target in yards (via LibRangeCheck-3.0, LoadOnDemand sub-addon)
+- **Range Display** - See the distance to your target in yards (LoadOnDemand sub-addon, using the LibRangeCheck-3.0 method and data)
 - **Target Info** - Display your target's name or name + level beneath the crosshair
 - **Class-Based Coloring** - Automatically colors by target's class (Warriors = tan, Mages = cyan, etc.)
 - **Target Filtering** - Choose to show on enemy players, friendly players, hostile NPCs, or friendly NPCs
@@ -124,7 +124,7 @@ A: CrosshairsPlus works on your current hard target. It also supports WoW's Acti
 A: Yes! Set Color Mode to "Custom" in the General settings tab and pick your own enemy and friendly colors with the color picker. Reaction and Class modes are still available if you'd rather have colors assigned automatically.
 
 **Q: How does the range display work?**
-A: Range display uses LibRangeCheck-3.0 via the CrosshairsPlus_Range sub-addon (included in the download). It loads on demand when you enable the range feature, so there's no performance cost when disabled. Make sure both CrosshairsPlus and CrosshairsPlus_Range are in your AddOns folder.
+A: Range display comes from the CrosshairsPlus_Range sub-addon (included in the download), which estimates distance with the LibRangeCheck-3.0 method and data. It loads on demand when you enable the range feature, so there's no performance cost when disabled. Make sure both CrosshairsPlus and CrosshairsPlus_Range are in your AddOns folder.
 
 **Q: How do I customize the circle crosshair?**
 A: Open settings (ESC > Options > AddOns > CrosshairsPlus, or `/chp`) and go to the Circle tab. You can choose from 6 circle styles and add a glow or shadow effect. The circle automatically sizes to match the nameplate width, with an optional size offset slider.

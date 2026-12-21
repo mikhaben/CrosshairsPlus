@@ -24,8 +24,8 @@ that can rotate, and the frame's scale, opacity and strata.
 - [UpdateCircleStyle](../../CrosshairsPlus/Crosshair/Circle.lua#L4) and the circle sizing in
   [AttachToNameplate](../../CrosshairsPlus/Crosshair/Attach.lua#L45).
 - [UpdateLineGap](../../CrosshairsPlus/Crosshair/Lines.lua#L32) and its neighbours in Lines.lua.
-- [UpdateArrowStyle](../../CrosshairsPlus/Crosshair/Arrows.lua#L74),
-  [UpdateArrowRotation](../../CrosshairsPlus/Crosshair/Arrows.lua#L18) and
+- [UpdateArrowStyle](../../CrosshairsPlus/Crosshair/Arrows.lua#L60),
+  [UpdateArrowRotation](../../CrosshairsPlus/Crosshair/Arrows.lua#L27) and
   [RefreshRotationCache](../../CrosshairsPlus/Crosshair/Arrows.lua#L10).
 - [Crosshair.xml](../../CrosshairsPlus/Crosshair.xml): the frame and every texture.
 

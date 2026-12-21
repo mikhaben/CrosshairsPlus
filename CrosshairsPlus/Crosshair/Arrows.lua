@@ -5,7 +5,7 @@ local CONST = CPlusNS.CONST
 local RAD = math.pi / 180
 local sin, cos = math.sin, math.cos
 
-local angle, radians, x, y
+local core, arrowTop, arrowRight, arrowBottom, arrowLeft
 
 function CPlusNS.RefreshRotationCache()
     if CPlusNS.db then
@@ -15,60 +15,46 @@ function CPlusNS.RefreshRotationCache()
     end
 end
 
+local function CenterArrows(frame)
+    core = frame.Core
+    arrowTop, arrowRight, arrowBottom, arrowLeft = frame.ArrowTop, frame.ArrowRight, frame.ArrowBottom, frame.ArrowLeft
+    arrowTop:ClearAllPoints()
+    arrowRight:ClearAllPoints()
+    arrowBottom:ClearAllPoints()
+    arrowLeft:ClearAllPoints()
+end
+
 function CPlusNS.UpdateArrowRotation(elapsed)
-    local frame = state.frame
-
-    if not frame or not frame.ArrowTop or not frame.Core then
-        CPlusNS.Debug("UpdateArrowRotation: frame or arrows not found")
-        return
+    if not arrowTop then
+        local frame = state.frame
+        if not frame or not frame.ArrowTop or not frame.Core then
+            CPlusNS.Debug("UpdateArrowRotation: frame or arrows not found")
+            return
+        end
+        CenterArrows(frame)
     end
 
-    local speed = state.cachedSpeed
-    local radius = state.cachedRadius
-    local counterClockwise = state.cachedCounterClockwise
-    local arrowData = CONST.ARROW_DATA
-
-    local rotationIncrement = elapsed * speed
-    if counterClockwise then
-        state.rotationAngle = state.rotationAngle - rotationIncrement
+    local rotAngle
+    if state.cachedCounterClockwise then
+        rotAngle = (state.rotationAngle - elapsed * state.cachedSpeed) % 360
     else
-        state.rotationAngle = state.rotationAngle + rotationIncrement
+        rotAngle = (state.rotationAngle + elapsed * state.cachedSpeed) % 360
     end
+    state.rotationAngle = rotAngle
 
-    state.rotationAngle = state.rotationAngle % 360
-    local rotAngle = state.rotationAngle
+    local radians = rotAngle * RAD
+    local radius = state.cachedRadius
+    local x = radius * sin(radians)
+    local y = radius * cos(radians)
 
-    angle = rotAngle + arrowData[1].offset
-    radians = angle * RAD
-    x = radius * sin(radians)
-    y = radius * cos(radians)
-    frame.ArrowTop:ClearAllPoints()
-    frame.ArrowTop:SetPoint("CENTER", frame.Core, "CENTER", x, y)
-    frame.ArrowTop:SetRotation((-rotAngle + arrowData[1].rotationOffset) * RAD)
-
-    angle = rotAngle + arrowData[2].offset
-    radians = angle * RAD
-    x = radius * sin(radians)
-    y = radius * cos(radians)
-    frame.ArrowRight:ClearAllPoints()
-    frame.ArrowRight:SetPoint("CENTER", frame.Core, "CENTER", x, y)
-    frame.ArrowRight:SetRotation((-rotAngle + arrowData[2].rotationOffset) * RAD)
-
-    angle = rotAngle + arrowData[3].offset
-    radians = angle * RAD
-    x = radius * sin(radians)
-    y = radius * cos(radians)
-    frame.ArrowBottom:ClearAllPoints()
-    frame.ArrowBottom:SetPoint("CENTER", frame.Core, "CENTER", x, y)
-    frame.ArrowBottom:SetRotation((-rotAngle + arrowData[3].rotationOffset) * RAD)
-
-    angle = rotAngle + arrowData[4].offset
-    radians = angle * RAD
-    x = radius * sin(radians)
-    y = radius * cos(radians)
-    frame.ArrowLeft:ClearAllPoints()
-    frame.ArrowLeft:SetPoint("CENTER", frame.Core, "CENTER", x, y)
-    frame.ArrowLeft:SetRotation((-rotAngle + arrowData[4].rotationOffset) * RAD)
+    arrowTop:SetPoint("CENTER", core, "CENTER", x, y)
+    arrowTop:SetRotation((180 - rotAngle) * RAD)
+    arrowRight:SetPoint("CENTER", core, "CENTER", y, -x)
+    arrowRight:SetRotation((90 - rotAngle) * RAD)
+    arrowBottom:SetPoint("CENTER", core, "CENTER", -x, -y)
+    arrowBottom:SetRotation(-rotAngle * RAD)
+    arrowLeft:SetPoint("CENTER", core, "CENTER", -y, x)
+    arrowLeft:SetRotation((-90 - rotAngle) * RAD)
 end
 
 function CPlusNS.UpdateArrowStyle()
@@ -120,6 +106,6 @@ function CPlusNS.UpdateArrowStyle()
 
         CPlusNS.Debug("UpdateArrowStyle: Rotation DISABLED, set static positions")
     else
-        CPlusNS.Debug("UpdateArrowStyle: Rotation ENABLED, angle=" .. tostring(state.rotationAngle))
+        CPlusNS.Debugf("UpdateArrowStyle: Rotation ENABLED, angle=%s", state.rotationAngle)
     end
 end

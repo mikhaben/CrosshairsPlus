@@ -23,7 +23,9 @@ function CPlusNS.InitializeCrosshair()
 
     local frame = state.frame
 
-    CPlusNS.Debug("Frame reference acquired: " .. tostring(frame))
+    if CPlusNS.db.debugMode then
+        CPlusNS.Debug("Frame reference acquired: " .. tostring(frame))
+    end
 
     if frame.Core then
         CPlusNS.Debug("Core texture found")
@@ -50,10 +52,8 @@ function CPlusNS.InitializeCrosshair()
     CPlusNS.SetupOnUpdate()
 
     CPlusNS.EventFrame:RegisterEvent("PLAYER_TARGET_CHANGED")
-    CPlusNS.EventFrame:RegisterEvent("NAME_PLATE_UNIT_ADDED")
-    CPlusNS.EventFrame:RegisterEvent("NAME_PLATE_UNIT_REMOVED")
     CPlusNS.EventFrame:RegisterEvent("PLAYER_SOFT_ENEMY_CHANGED")
-    CPlusNS.EventFrame:RegisterEvent("UNIT_FACTION")
+    CPlusNS.EventFrame:RegisterUnitEvent("UNIT_FACTION", "target")
 
     CPlusNS.Debug("Events registered")
 
@@ -111,12 +111,12 @@ local lastRemovedTime = 0
 local RAPID_THRESHOLD = 0.1
 
 function CPlusNS:NAME_PLATE_UNIT_ADDED(unitToken)
-    if not state.activeUnit or not UnitExists(state.activeUnit) then
+    if not state.activeUnit or not UnitIsUnit(state.activeUnit, unitToken) then
         return
     end
 
     local nameplate = C_NamePlate.GetNamePlateForUnit(unitToken, true)
-    if not nameplate or not UnitIsUnit(state.activeUnit, unitToken) then
+    if not nameplate then
         return
     end
 
