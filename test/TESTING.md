@@ -13,7 +13,8 @@ perf budgets below) and runs on every change.
 `test/perf/` loads the real addon and library files, in TOC order, into counting stubs of the WoW
 API (`wow.lua`) and drives scenarios (`scenarios.lua`): rotating and static arrows at 144 fps, the
 0.3 s tick with range, nameplate churn, target switching, a settings slider drag, the range code on
-its own, `SPELLS_CHANGED`, and login. Needs only `lua` (`brew install lua`).
+its own, `SPELLS_CHANGED`, and login. Needs only Lua 5.5 (`brew install lua`); `./check.sh` refuses
+other versions, since the harness uses 5.3+ syntax and the byte budgets are measured on 5.5.
 
 - `lua test/perf/bench.lua` — per scenario: Lua time per frame, tick or event, bytes allocated,
   and WoW API and widget calls by name. `--root <dir>` measures another checkout, `--only <name>`

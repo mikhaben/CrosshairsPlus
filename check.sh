@@ -8,7 +8,11 @@ find . -name '*.lua' -not -path '*/Libs/*' -not -path './build/*' -exec wc -l {}
   $2 != "total" { max = ($2 in limit) ? limit[$2] : cap
     if ($1 > max) { printf "%s has %d lines; the limit is %d. Split it by responsibility.\n", $2, $1, max; bad = 1 } }
   END { exit bad }'
-command -v lua >/dev/null || { echo "lua is missing; the perf budget check needs it: brew install lua"; exit 1; }
+command -v lua >/dev/null || { echo "lua is missing; the perf checks need Lua 5.5: brew install lua"; exit 1; }
+lua_version=$(lua -e 'io.write(_VERSION)')
+if [ "$lua_version" != "Lua 5.5" ]; then
+  echo "The perf checks need Lua 5.5, the version their byte budgets are measured on; lua on PATH is $lua_version. Install it with brew install lua, or put a Lua 5.5 first on PATH."; exit 1
+fi
 lua test/perf/bench.lua --check
 lua test/perf/range_cases.lua
 assets=CrosshairsPlus/Assets
